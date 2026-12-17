@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface: 255 255 255;
+  --heading: 11 29 51;
+  --ink: 23 35 51;
+  --muted2: 101 116 135;
+  --lightbg: 244 246 248;
+
+  --background: 0 0% 100%;
+  --foreground: 223 30% 15%;
+  --card: 0 0% 100%;
+  --card-foreground: 223 30% 15%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 223 30% 15%;
+  --primary: 208 77% 37%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 210 20% 96%;
+  --secondary-foreground: 223 30% 15%;
+  --muted-hsl: 210 14% 46%;
+  --muted-foreground: 210 14% 46%;
+  --accent: 208 60% 46%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 98%;
+  --ring: 208 77% 37%;
+  --border: 215 22% 90%;
+  --input: 215 22% 86%;
+  --radius: 0.375rem;
+  color-scheme: light;
+}
+
+.dark {
+  --surface: 15 36 56;
+  --heading: 242 246 250;
+  --ink: 215 224 234;
+  --muted2: 147 165 184;
+  --lightbg: 22 48 74;
+
+  --background: 211 45% 7%;
+  --foreground: 210 25% 92%;
+  --card: 210 35% 10%;
+  --card-foreground: 210 25% 92%;
+  --popover: 210 35% 10%;
+  --popover-foreground: 210 25% 92%;
+  --primary: 208 70% 48%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 211 35% 14%;
+  --secondary-foreground: 210 25% 92%;
+  --muted-foreground: 210 15% 65%;
+  --accent: 208 60% 46%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 60% 55%;
+  --destructive-foreground: 0 0% 98%;
+  --ring: 208 70% 55%;
+  --border: 211 30% 20%;
+  --input: 211 30% 24%;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-bold tracking-tight text-heading;
+  }
+  ::selection {
+    @apply bg-brand text-white;
+  }
+}
+
+@layer components {
+  .container-wide {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
