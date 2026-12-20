@@ -9,15 +9,32 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Dark Industrial Corporate Palette
         navy: {
-          DEFAULT: '#0B1D33',
-          light: '#122A47',
-          dark: '#071426',
+          DEFAULT: '#111820',
+          light: '#1C2733',
+          dark: '#0B0F14',
         },
         brand: {
-          DEFAULT: '#145EA8',
-          light: '#2477C8',
-          dark: '#0E4A85',
+          DEFAULT: '#F28C28',
+          light: '#FFA448',
+          dark: '#D97616',
+        },
+        industrial: {
+          bg: '#0B0F14',
+          secondary: '#111820',
+          card: '#151E28',
+          elevated: '#1C2733',
+          border: '#293746',
+          text: '#F5F7FA',
+          muted: '#A7B3C2',
+          blue: '#3C82C5',
+          success: '#22C55E',
+        },
+        tealbrand: {
+          DEFAULT: '#3C82C5',
+          light: '#5A9BD8',
+          dark: '#2B679E',
         },
         lightbg: 'rgb(var(--lightbg) / <alpha-value>)',
         ink: 'rgb(var(--ink) / <alpha-value>)',
@@ -59,8 +76,8 @@ const config: Config = {
         ring: 'hsl(var(--ring))',
       },
       fontFamily: {
-        sans: ['var(--font-inter)'],
-        display: ['var(--font-inter)'],
+        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-jakarta)', 'var(--font-inter)', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         lg: 'var(--radius)',

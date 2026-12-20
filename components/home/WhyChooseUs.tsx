@@ -1,70 +1,76 @@
-import { SectionHeading } from "@/components/common/SectionHeading";
-import { Reveal } from "@/components/common/Reveal";
 import {
   ShieldCheck,
-  Headset,
-  Truck,
+  Headphones,
+  ClipboardCheck,
   Package,
-  type LucideIcon,
+  Handshake,
+  Clock,
 } from "lucide-react";
+import { SectionHeading } from "@/components/common/SectionHeading";
 
-type Benefit = {
-  icon: LucideIcon;
-  title: string;
-  description: string;
-};
-
-const benefits: Benefit[] = [
+const reasons = [
   {
     icon: ShieldCheck,
-    title: "Reliable Equipment Solutions",
+    title: "Reliable Industrial Solutions",
     description:
-      "Compressors and air systems specified to match your duty, demand and operating conditions.",
+      "Application-matched rotary screw and piston compressor solutions designed for consistent everyday industrial performance.",
   },
   {
-    icon: Headset,
+    icon: Headphones,
     title: "Professional Technical Support",
     description:
-      "Knowledgeable engineers and technicians who understand compressed air and respond when needed.",
+      "Practical guidance on sizing, air treatment, piping layout, and troubleshooting from an experienced local team.",
   },
   {
-    icon: Truck,
-    title: "Flexible Rental Options",
+    icon: ClipboardCheck,
+    title: "Compressor Maintenance",
     description:
-      "Short-term and long-term compressor rentals to cover projects, peaks and unplanned downtime.",
+      "Planned preventive maintenance checks that help spot wear early, improve reliability, and extend equipment service life.",
   },
   {
     icon: Package,
-    title: "Complete Spare Parts Support",
+    title: "Genuine Spare Parts",
     description:
-      "Filters, oils, separators, kits and critical spares supplied quickly to keep you running.",
+      "Air filters, oil filters, separator elements, valves, and service kits matched to keep your compressors running efficiently.",
+  },
+  {
+    icon: Handshake,
+    title: "Responsive Service Support",
+    description:
+      "Direct communication via phone or WhatsApp with clear recommendations and dependable follow-through.",
+  },
+  {
+    icon: Clock,
+    title: "24/7 Service Support",
+    description:
+      "Round-the-clock support for piston and screw compressor breakdowns and urgent industrial maintenance requirements.",
   },
 ];
 
 export function WhyChooseUs() {
   return (
-    <section className="bg-lightbg py-16 sm:py-24">
+    <section className="border-b border-[#293746] bg-[#0B0F14] py-16 sm:py-20 lg:py-24">
       <div className="container-wide">
-        <Reveal>
-          <SectionHeading
-            eyebrow="Why Choose Us"
-            title="Why Choose RDR Air Solutions?"
-            description="A single, dependable partner for everything your compressed air system needs."
-          />
-        </Reveal>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {benefits.map((benefit, i) => (
-            <Reveal key={benefit.title} delay={i * 0.08} className="h-full">
-              <div className="flex h-full flex-col rounded-lg border border-border bg-card p-6 shadow-sm transition-shadow duration-300 hover:shadow-md">
-                <span className="flex h-12 w-12 items-center justify-center rounded-md bg-brand/10 text-brand">
-                  <benefit.icon className="h-6 w-6" aria-hidden />
-                </span>
-                <h3 className="mt-5 text-lg font-bold text-heading">{benefit.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted2">
-                  {benefit.description}
-                </p>
-              </div>
-            </Reveal>
+        <SectionHeading
+          eyebrow="Our Commitment"
+          title="Why Choose RDR Air Solutions?"
+          description="Practical expertise, responsive local support, and a complete focus on keeping your compressed air systems running reliably."
+        />
+
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {reasons.map(({ icon: Icon, title, description }) => (
+            <div
+              key={title}
+              className="rounded-xl border border-[#293746] bg-[#151E28] p-6 shadow-md transition-colors hover:border-[#F28C28]/50"
+            >
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-lg border border-[#F28C28]/30 bg-[#F28C28]/10 text-[#F28C28]">
+                <Icon className="h-6 w-6" aria-hidden />
+              </span>
+              <h3 className="mt-5 text-lg font-bold text-[#F5F7FA]">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#A7B3C2]">
+                {description}
+              </p>
+            </div>
           ))}
         </div>
       </div>

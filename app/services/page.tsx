@@ -1,26 +1,23 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/layout/PageHero";
+import Link from "next/link";
+import Image from "next/image";
+import { Clock, Phone, MessageCircle, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { SectionHeading } from "@/components/common/SectionHeading";
-import { ButtonLink } from "@/components/common/Button";
-import { Reveal } from "@/components/common/Reveal";
-import { CtaBanner } from "@/components/common/CtaBanner";
+import { ServiceRequestForm } from "@/components/services/ServiceRequestForm";
+import { HomeCtaSection } from "@/components/home/HomeCtaSection";
 import { JsonLd } from "@/components/common/JsonLd";
 import { buildMetadata } from "@/lib/metadata";
 import { breadcrumbSchema, serviceSchema } from "@/lib/structured-data";
 import { services } from "@/data/services";
+import { businessConfig } from "@/config/business";
+import { whatsappUrl, whatsappMessages } from "@/lib/whatsapp";
 
 export const metadata: Metadata = buildMetadata({
   path: "/services/",
-  title: "Air Compressor Service & Maintenance in Chennai | RDR Air Solutions",
+  title: "24/7 Air Compressor Service & Maintenance in Chennai | RDR Air Solutions",
   description:
-    "Professional air compressor installation, servicing, preventive maintenance, repair, rental and spare parts support in Chennai from RDR Air Solutions.",
-  keywords: [
-    "air compressor service Chennai",
-    "compressor maintenance Chennai",
-    "compressor repair Chennai",
-    "preventive maintenance compressor",
-    "compressor installation Chennai",
-  ],
+    "24/7 piston and screw air compressor service, installation, preventive maintenance, repair, rental and spare parts support in Vanagaram, Chennai.",
 });
 
 const crumbs = [
@@ -28,14 +25,11 @@ const crumbs = [
   { name: "Services", href: "/services/" },
 ];
 
-const HERO_IMAGE =
-  "https://images.pexels.com/photos/1108101/pexels-photo-1108101.jpeg?auto=compress&cs=tinysrgb&w=1600";
-
 export default function ServicesPage() {
   return (
     <>
       <JsonLd id="schema-breadcrumb-services" data={breadcrumbSchema(crumbs)} />
-      {services.slice(0, 6).map((service, i) => (
+      {services.map((service, i) => (
         <JsonLd
           key={service.slug}
           id={`schema-service-${i}`}
@@ -46,103 +40,144 @@ export default function ServicesPage() {
           })}
         />
       ))}
-      <PageHero
-        title="Our Services"
-        description="Professional support for every stage of your compressor's working life."
-        crumbs={crumbs}
-        image={HERO_IMAGE}
-        imageAlt="Engineer performing maintenance on industrial equipment"
-      />
 
-      <section className="bg-background py-16 sm:py-24">
+      <section className="border-b border-[#293746] bg-[#111820] py-12 sm:py-16">
         <div className="container-wide">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Service Overview"
-              title="Keeping Your Compressed Air Dependable"
-              description="A compressor is only as good as the support behind it. Our service team handles installation, scheduled servicing, emergency repairs and everything in between."
-            />
-          </Reveal>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((service, i) => (
-              <Reveal key={service.slug} delay={i * 0.06} className="h-full">
-                <div className="flex h-full flex-col rounded-lg border border-border bg-card p-6 shadow-sm">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-md bg-brand text-white">
-                    <service.icon className="h-6 w-6" aria-hidden />
-                  </span>
-                  <h3 className="mt-5 text-lg font-bold text-heading">{service.name}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted2">
-                    {service.description}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-lightbg py-16 sm:py-24">
-        <div className="container-wide">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Service & Maintenance"
-              title="Preventive Maintenance That Pays for Itself"
-              description="Unplanned compressor downtime is one of the most expensive failures in a plant. Planned maintenance catches problems early and keeps energy costs under control."
-            />
-          </Reveal>
-          <div className="mx-auto mt-10 max-w-3xl">
-            <Reveal delay={0.1}>
-              <ul className="space-y-4">
-                {[
-                  {
-                    title: "Scheduled service visits",
-                    description:
-                      "Routine servicing at intervals matched to your operating hours and conditions.",
-                  },
-                  {
-                    title: "Wear-part replacement",
-                    description:
-                      "Filters, oils and separators replaced before they cost you performance.",
-                  },
-                  {
-                    title: "Performance checks",
-                    description:
-                      "Pressure, temperature and leak checks to keep the system efficient.",
-                  },
-                  {
-                    title: "Priority breakdown response",
-                    description:
-                      "When something does go wrong, our team responds to get you running again.",
-                  },
-                ].map((item) => (
-                  <li
-                    key={item.title}
-                    className="flex items-start gap-4 rounded-lg border border-border bg-card p-5"
-                  >
-                    <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand/10 text-sm font-bold text-brand">
-                      ✓
-                    </span>
-                    <div>
-                      <h3 className="text-base font-bold text-heading">{item.title}</h3>
-                      <p className="mt-1 text-sm text-muted2">{item.description}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <ButtonLink href="/contact/" size="lg">
-                Request Service Support
-              </ButtonLink>
-              <ButtonLink href="/compressor-rental/" variant="outline" size="lg">
-                Compressor Rental
-              </ButtonLink>
+          <Breadcrumbs items={crumbs} />
+          <div className="mt-4 max-w-3xl">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#F28C28]/40 bg-[#F28C28]/15 px-3.5 py-1 text-xs font-bold text-[#F28C28]">
+              <Clock className="h-3.5 w-3.5" aria-hidden />
+              {businessConfig.serviceBadge}
+            </div>
+            <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-[#F5F7FA] sm:text-4xl lg:text-5xl">
+              Compressor Services &amp; Maintenance
+            </h1>
+            <p className="mt-4 text-base leading-relaxed text-[#A7B3C2] sm:text-lg">
+              Professional support across installation, scheduled servicing,
+              preventive maintenance, fault repair, and spare parts supply in
+              Chennai and nearby industrial belts.
+            </p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <a
+                href={businessConfig.phoneHref}
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-[#F28C28] px-6 py-3 text-sm font-bold text-[#0B0F14] transition-colors hover:bg-[#FFA448]"
+              >
+                <Phone className="h-4 w-4" aria-hidden />
+                Call for Service
+              </a>
+              <a
+                href={whatsappUrl(
+                  whatsappMessages.service("24/7 Piston & Screw Compressor Support")
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-[#22C55E] px-6 py-3 text-sm font-bold text-[#0B0F14] transition-colors hover:bg-[#16A34A] hover:text-white"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden />
+                WhatsApp Service Team
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      <CtaBanner />
+      <section className="border-b border-[#293746] bg-[#0B0F14] py-14 sm:py-20">
+        <div className="container-wide">
+          <SectionHeading
+            eyebrow="Service Offerings"
+            title="Keeping Your Compressed Air Dependable"
+            description="Practical servicing and maintenance for industrial rotary screw and piston air compressors."
+          />
+
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {services.map((service) => (
+              <Link
+                key={service.slug}
+                href={`/services/${service.slug}/`}
+                className="group flex h-full flex-col rounded-xl border border-[#293746] bg-[#151E28] p-6 shadow-md transition-colors hover:border-[#F28C28]/60"
+              >
+                <span className="flex h-12 w-12 items-center justify-center rounded-lg border border-[#F28C28]/35 bg-[#F28C28]/15 text-[#F28C28]">
+                  <service.icon className="h-6 w-6" aria-hidden />
+                </span>
+                <h2 className="mt-5 text-lg font-bold text-[#F5F7FA] group-hover:text-[#F28C28]">
+                  {service.name}
+                </h2>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-[#A7B3C2]">
+                  {service.description}
+                </p>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#F28C28]">
+                  View Service Details
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Real Inspection Photos + Preventive Maintenance + Service Request Form */}
+      <section className="bg-[#111820] py-14 sm:py-20">
+        <div className="container-wide grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="space-y-6 lg:col-span-5">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#3C82C5]">
+                Field Support
+              </p>
+              <h2 className="mt-2 font-display text-2xl font-extrabold text-[#F5F7FA] sm:text-3xl">
+                Preventive Care &amp; Rapid Breakdown Response
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#A7B3C2] sm:text-base">
+                Planned maintenance catches wear early and keeps compressed air
+                pressure dependable across shifts.
+              </p>
+            </div>
+
+            <ul className="space-y-3">
+              {[
+                "Scheduled service visits matched to operating hours",
+                "Air filter, oil filter, and separator element replacement",
+                "Pressure, temperature, and air-leak checks",
+                "Priority breakdown assistance for piston and screw units",
+              ].map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-3 rounded-lg border border-[#293746] bg-[#151E28] p-4 text-sm text-[#F5F7FA]"
+                >
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#F28C28]" aria-hidden />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-[#293746]">
+                <Image
+                  src="/images/services/airend-assembly-inspection.jpeg"
+                  alt="Rotary screw airend inspection"
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 20vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-[#293746]">
+                <Image
+                  src="/images/services/compressor-drive-motor.jpeg"
+                  alt="Compressor electric drive motor inspection"
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 20vw"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <ServiceRequestForm />
+          </div>
+        </div>
+      </section>
+
+      <HomeCtaSection />
     </>
   );
 }

@@ -3,60 +3,45 @@
 @tailwind utilities;
 
 :root {
-  --surface: 255 255 255;
-  --heading: 11 29 51;
-  --ink: 23 35 51;
-  --muted2: 101 116 135;
-  --lightbg: 244 246 248;
+  /* RDR Air Solutions — Dark Industrial Corporate Theme ONLY */
+  --bg-main: #0B0F14;
+  --bg-secondary: #111820;
+  --bg-card: #151E28;
+  --bg-elevated: #1C2733;
+  --text-primary: #F5F7FA;
+  --text-secondary: #A7B3C2;
+  --border-color: #293746;
+  --accent-primary: #F28C28;
+  --accent-primary-dark: #D97616;
+  --accent-secondary: #3C82C5;
+  --success: #22C55E;
 
-  --background: 0 0% 100%;
-  --foreground: 223 30% 15%;
-  --card: 0 0% 100%;
-  --card-foreground: 223 30% 15%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 223 30% 15%;
-  --primary: 208 77% 37%;
-  --primary-foreground: 0 0% 100%;
-  --secondary: 210 20% 96%;
-  --secondary-foreground: 223 30% 15%;
-  --muted-hsl: 210 14% 46%;
-  --muted-foreground: 210 14% 46%;
-  --accent: 208 60% 46%;
-  --accent-foreground: 0 0% 100%;
-  --destructive: 0 72% 51%;
+  --surface: 21 30 40;
+  --heading: 245 247 250;
+  --ink: 245 247 250;
+  --muted2: 167 179 194;
+  --lightbg: 17 24 32;
+
+  --background: 213 29% 6%;
+  --foreground: 216 33% 97%;
+  --card: 212 31% 12%;
+  --card-foreground: 216 33% 97%;
+  --popover: 211 29% 15%;
+  --popover-foreground: 216 33% 97%;
+  --primary: 30 89% 55%;
+  --primary-foreground: 213 29% 6%;
+  --secondary: 212 30% 10%;
+  --secondary-foreground: 216 33% 97%;
+  --muted-hsl: 213 18% 71%;
+  --muted-foreground: 213 18% 71%;
+  --accent: 209 54% 50%;
+  --accent-foreground: 216 33% 97%;
+  --destructive: 0 72% 55%;
   --destructive-foreground: 0 0% 98%;
-  --ring: 208 77% 37%;
-  --border: 215 22% 90%;
-  --input: 215 22% 86%;
+  --ring: 30 89% 55%;
+  --border: 211 26% 22%;
+  --input: 211 26% 25%;
   --radius: 0.375rem;
-  color-scheme: light;
-}
-
-.dark {
-  --surface: 15 36 56;
-  --heading: 242 246 250;
-  --ink: 215 224 234;
-  --muted2: 147 165 184;
-  --lightbg: 22 48 74;
-
-  --background: 211 45% 7%;
-  --foreground: 210 25% 92%;
-  --card: 210 35% 10%;
-  --card-foreground: 210 25% 92%;
-  --popover: 210 35% 10%;
-  --popover-foreground: 210 25% 92%;
-  --primary: 208 70% 48%;
-  --primary-foreground: 0 0% 100%;
-  --secondary: 211 35% 14%;
-  --secondary-foreground: 210 25% 92%;
-  --muted-foreground: 210 15% 65%;
-  --accent: 208 60% 46%;
-  --accent-foreground: 0 0% 100%;
-  --destructive: 0 60% 55%;
-  --destructive-foreground: 0 0% 98%;
-  --ring: 208 70% 55%;
-  --border: 211 30% 20%;
-  --input: 211 30% 24%;
   color-scheme: dark;
 }
 
@@ -66,27 +51,39 @@
   }
   html {
     scroll-behavior: smooth;
+    background-color: #0B0F14;
+    color: #F5F7FA;
   }
   body {
-    @apply bg-background text-foreground antialiased;
+    background-color: #0B0F14;
+    color: #F5F7FA;
+    @apply antialiased overflow-x-hidden;
   }
   h1,
   h2,
   h3,
   h4 {
-    @apply font-display font-bold tracking-tight text-heading;
+    @apply font-display font-bold tracking-tight text-[#F5F7FA];
   }
   ::selection {
-    @apply bg-brand text-white;
+    background-color: #F28C28;
+    color: #0B0F14;
   }
 }
 
 @layer components {
   .container-wide {
-    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8;
   }
   .text-balance {
     text-wrap: balance;
+  }
+  .section-pad {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+  .vertical-text {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
   }
 }
 

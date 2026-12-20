@@ -13,13 +13,13 @@ export function organizationSchema(): JsonLd {
     email: businessConfig.email,
     telephone: businessConfig.phone,
     address: postalAddress(),
-    contactPoint: {
+    contactPoint: businessConfig.phoneNumbers.map((p) => ({
       "@type": "ContactPoint",
-      telephone: businessConfig.phone,
+      telephone: p.label,
       contactType: "sales and service",
       areaServed: "IN",
       availableLanguage: ["en", "ta"],
-    },
+    })),
   };
 }
 
@@ -33,7 +33,6 @@ export function localBusinessSchema(): JsonLd {
     url: siteConfig.url,
     email: businessConfig.email,
     telephone: businessConfig.phone,
-    priceRange: "$$",
     address: postalAddress(),
     areaServed: businessConfig.servingAreas.map((a) => ({
       "@type": "Place",
@@ -85,6 +84,45 @@ export function serviceSchema(service: {
       address: postalAddress(),
     },
     areaServed: "Chennai, Tamil Nadu, India",
+  };
+}
+
+export function faqSchema(
+  items: { question: string; answer: string }[]
+): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+}
+
+export function productSchema(product: {
+  name: string;
+  description: string;
+  image: string;
+  slug: string;
+  category: string;
+}): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.description,
+    image: `${siteConfig.url}${product.image}`,
+    category: product.category,
+    url: `${siteConfig.url}/products/${product.slug}/`,
+    brand: {
+      "@type": "Organization",
+      name: siteConfig.name,
+    },
   };
 }
 

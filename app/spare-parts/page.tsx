@@ -1,26 +1,19 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/layout/PageHero";
-import { SectionHeading } from "@/components/common/SectionHeading";
-import { ButtonLink } from "@/components/common/Button";
-import { Reveal } from "@/components/common/Reveal";
-import { CtaBanner } from "@/components/common/CtaBanner";
+import Image from "next/image";
+import { MessageCircle, CheckCircle2 } from "lucide-react";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { HomeCtaSection } from "@/components/home/HomeCtaSection";
 import { JsonLd } from "@/components/common/JsonLd";
 import { buildMetadata } from "@/lib/metadata";
 import { breadcrumbSchema } from "@/lib/structured-data";
-import { Filter, Cog, Wrench, PackageCheck } from "lucide-react";
+import { sparePartCategories } from "@/data/spareParts";
+import { whatsappUrl, whatsappMessages } from "@/lib/whatsapp";
 
 export const metadata: Metadata = buildMetadata({
   path: "/spare-parts/",
-  title: "Air Compressor Spare Parts & Support | RDR Air Solutions",
+  title: "Compressor Spare Parts & Service Kits | RDR Air Solutions Chennai",
   description:
-    "Air compressor spare parts in Chennai — filters, separators, oils, valves, kits and wear parts supplied quickly by RDR Air Solutions for all major compressor types.",
-  keywords: [
-    "air compressor spare parts Chennai",
-    "compressor filters",
-    "compressor oil separator",
-    "compressor valve parts",
-    "compressor service kit",
-  ],
+    "Air filters, oil filters, separator elements, service kits, valves, drains, and piston & screw compressor spare parts in Vanagaram, Chennai.",
 });
 
 const crumbs = [
@@ -28,141 +21,87 @@ const crumbs = [
   { name: "Spare Parts", href: "/spare-parts/" },
 ];
 
-const HERO_IMAGE =
-  "https://images.pexels.com/photos/9242911/pexels-photo-9242911.jpeg?auto=compress&cs=tinysrgb&w=1600";
-
-const partCategories = [
-  {
-    icon: Filter,
-    title: "Filters & Separators",
-    description:
-      "Air, oil and line filters, oil separators and elements to keep compressed air clean and equipment protected.",
-  },
-  {
-    icon: Cog,
-    title: "Valves & Controls",
-    description:
-      "Intake valves, minimum pressure valves, solenoid valves, sensors and control components.",
-  },
-  {
-    icon: Wrench,
-    title: "Service & Wear Kits",
-    description:
-      "Scheduled service kits, gaskets, seals, bearings and overhaul kits matched to your compressor model.",
-  },
-  {
-    icon: PackageCheck,
-    title: "Oils & Consumables",
-    description:
-      "Compressor oils, lubricants and consumables suitable for the operating conditions and duty of your machine.",
-  },
-];
-
 export default function SparePartsPage() {
   return (
     <>
-      <JsonLd id="schema-breadcrumb-spare-parts" data={breadcrumbSchema(crumbs)} />
-      <PageHero
-        title="Spare Parts & Support"
-        description="The right parts, supplied quickly — so a small component never becomes a big problem."
-        crumbs={crumbs}
-        image={HERO_IMAGE}
-        imageAlt="Technician repairing machinery with precision tools"
-      />
+      <JsonLd id="schema-breadcrumb-parts" data={breadcrumbSchema(crumbs)} />
 
-      <section className="bg-background py-16 sm:py-24">
+      <section className="border-b border-[#293746] bg-[#111820] py-12 sm:py-16">
         <div className="container-wide">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Spare Parts"
-              title="Parts Support for All Major Compressor Types"
-              description="A stalled compressor is usually waiting on one part. We stock and source filters, separators, oils, valves, kits and wear components for screw and reciprocating compressors — and we help you identify exactly what you need."
-            />
-          </Reveal>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2">
-            {partCategories.map((part, i) => (
-              <Reveal key={part.title} delay={i * 0.06} className="h-full">
-                <div className="flex h-full items-start gap-4 rounded-lg border border-border bg-card p-6 shadow-sm">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-brand/10 text-brand">
-                    <part.icon className="h-6 w-6" aria-hidden />
-                  </span>
-                  <div>
-                    <h3 className="text-lg font-bold text-heading">{part.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted2">
-                      {part.description}
-                    </p>
+          <Breadcrumbs items={crumbs} />
+          <div className="mt-4 max-w-3xl">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#F28C28]">
+              Spare Parts &amp; Consumables
+            </p>
+            <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#F5F7FA] sm:text-4xl lg:text-5xl">
+              Reliable Compressor Spare Parts Support
+            </h1>
+            <p className="mt-4 text-base leading-relaxed text-[#A7B3C2] sm:text-lg">
+              Find the compressor filters, separators, valves, service kits, and
+              accessories needed to keep your piston and screw compressors
+              operating reliably.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#0B0F14] py-12 sm:py-16 lg:py-20">
+        <div className="container-wide grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {sparePartCategories.map((cat) => {
+            const isContain = cat.imageFit === "contain";
+            return (
+              <article
+                key={cat.id}
+                className="flex h-full flex-col overflow-hidden rounded-xl border border-[#293746] bg-[#151E28] shadow-md transition-colors hover:border-[#F28C28]/60"
+              >
+                <div
+                  className={`relative aspect-[4/3] border-b border-[#293746] ${
+                    isContain ? "bg-[#F5F7FA] p-3" : "bg-[#111820]"
+                  }`}
+                >
+                  <div className="relative h-full w-full">
+                    <Image
+                      src={cat.image}
+                      alt={cat.imageAlt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      className={isContain ? "object-contain" : "object-cover"}
+                    />
                   </div>
                 </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-lightbg py-16 sm:py-24">
-        <div className="container-wide">
-          <Reveal>
-            <SectionHeading
-              eyebrow="How It Works"
-              title="Getting the Right Part, Fast"
-            />
-          </Reveal>
-          <div className="mx-auto mt-10 max-w-3xl">
-            <Reveal delay={0.1}>
-              <ol className="space-y-4">
-                {[
-                  {
-                    step: "1",
-                    title: "Share your compressor details",
-                    description:
-                      "Make, model, serial number or a photo of the part plate — whatever you have.",
-                  },
-                  {
-                    step: "2",
-                    title: "We identify the part",
-                    description:
-                      "Our team matches the correct part or a compatible alternative for your machine.",
-                  },
-                  {
-                    step: "3",
-                    title: "Quote and supply",
-                    description:
-                      "You get a clear quote with availability, and we supply the part as quickly as possible.",
-                  },
-                ].map((item) => (
-                  <li
-                    key={item.step}
-                    className="flex items-start gap-4 rounded-lg border border-border bg-card p-5"
+                <div className="flex flex-1 flex-col p-5">
+                  <h2 className="text-lg font-bold text-[#F5F7FA]">{cat.name}</h2>
+                  <p className="mt-2 text-xs leading-relaxed text-[#A7B3C2] sm:text-sm">
+                    {cat.description}
+                  </p>
+                  <ul className="mt-4 flex-1 space-y-1.5 border-t border-[#293746] pt-3 text-xs text-[#F5F7FA]">
+                    {cat.items.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <CheckCircle2
+                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F28C28]"
+                          aria-hidden
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    href={whatsappUrl(whatsappMessages.spareParts(cat.name))}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#22C55E] px-4 py-2.5 text-xs font-bold text-[#0B0F14] transition-colors hover:bg-[#16A34A] hover:text-white"
                   >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white">
-                      {item.step}
-                    </span>
-                    <div>
-                      <h3 className="text-base font-bold text-heading">{item.title}</h3>
-                      <p className="mt-1 text-sm text-muted2">{item.description}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </Reveal>
-            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <ButtonLink href="/contact/" size="lg">
-                Parts Enquiry
-              </ButtonLink>
-              <ButtonLink href="/services/" variant="outline" size="lg">
-                Explore Our Services
-              </ButtonLink>
-            </div>
-          </div>
+                    <MessageCircle className="h-3.5 w-3.5" aria-hidden />
+                    Enquire on WhatsApp
+                  </a>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 
-      <CtaBanner
-        title="Can't Find the Part You Need?"
-        description="Send us your compressor make and model — we'll identify and source the right part."
-        primaryLabel="Parts Enquiry"
-        secondaryLabel="Call Our Team"
-      />
+      <HomeCtaSection />
     </>
   );
 }

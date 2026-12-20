@@ -1,67 +1,76 @@
 import Image from "next/image";
-import { ButtonLink } from "@/components/common/Button";
-import { Reveal } from "@/components/common/Reveal";
-import { CheckCircle2 } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 
-const INTRO_IMAGE =
-  "https://images.pexels.com/photos/31352672/pexels-photo-31352672.jpeg?auto=compress&cs=tinysrgb&w=1200";
-
-const points = [
-  "Complete compressed air solutions under one roof",
-  "Sales, service, maintenance, rental and spare parts",
-  "Support for industrial and commercial customers",
+const highlights = [
+  "Industrial screw & reciprocating piston air compressor solutions",
+  "Turnkey installation with air dryers, inline filters & receiver tanks",
+  "24/7 piston and screw compressor breakdown & repair support",
+  "Genuine spare parts, service kits, and preventive maintenance",
 ];
 
 export function AboutSection() {
   return (
-    <section className="bg-background py-16 sm:py-24">
-      <div className="container-wide grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-        <Reveal className="order-2 lg:order-1">
-          <div className="relative">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-lg shadow-lg">
+    <section className="border-b border-[#293746] bg-[#111820] py-16 sm:py-20 lg:py-24">
+      <div className="container-wide grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-6">
+          <div className="overflow-hidden rounded-xl border border-[#293746] bg-[#151E28] shadow-xl">
+            <div className="relative aspect-[4/3] w-full">
               <Image
-                src={INTRO_IMAGE}
-                alt="Row of industrial screw air compressors installed on a factory floor"
+                src="/images/hero/complete-system-installation.jpeg"
+                alt="Complete industrial air compressor installation including screw compressor, vertical air receiver tank, and air dryer"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />
             </div>
-            <div className="absolute -bottom-6 -right-4 hidden rounded-lg bg-brand px-6 py-5 text-white shadow-xl sm:block lg:-right-6">
-              <p className="font-display text-2xl font-bold">Chennai</p>
-              <p className="text-sm text-white/80">Based. Tamil Nadu Served.</p>
+            <div className="border-t border-[#293746] bg-[#1C2733] px-5 py-3.5 text-xs font-medium text-[#A7B3C2] sm:text-sm">
+              Real on-site industrial installation: Screw Compressor + Vertical
+              Air Receiver + Air Dryer
             </div>
           </div>
-        </Reveal>
+        </div>
 
-        <Reveal delay={0.1} className="order-1 lg:order-2">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-brand">
-            Who We Are
+        <div className="lg:col-span-6">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#F28C28]">
+            About RDR Air Solutions
           </p>
-          <h2 className="text-3xl font-bold tracking-tight text-heading sm:text-4xl">
-            Your Trusted Partner in Industrial Compressed Air
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#F5F7FA] sm:text-4xl">
+            Your Trusted Partner in Industrial Air Compressor Solutions
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-muted2 sm:text-lg">
-            RDR Air Solutions is a professional company specialising in complete
-            compressed air solutions for industrial and commercial needs. From
-            selecting the right compressor to installing, servicing and
-            supporting it through its working life, our team focuses on keeping
-            your production moving.
+          <p className="mt-5 text-base leading-relaxed text-[#A7B3C2]">
+            Based in Vanagaram, Chennai, RDR Air Solutions supports factories,
+            workshops, and industrial facilities with dependable compressed air
+            equipment, installation, routine maintenance, and rapid repair
+            services. Our practical, customer-first approach ensures you get the
+            right equipment and responsive support to minimize costly downtime.
           </p>
+
           <ul className="mt-6 space-y-3">
-            {points.map((point) => (
-              <li key={point} className="flex items-start gap-3 text-base text-ink">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand" aria-hidden />
-                {point}
+            {highlights.map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-3 text-sm font-medium text-[#F5F7FA] sm:text-[15px]"
+              >
+                <CheckCircle2
+                  className="mt-0.5 h-5 w-5 shrink-0 text-[#F28C28]"
+                  aria-hidden
+                />
+                <span>{item}</span>
               </li>
             ))}
           </ul>
+
           <div className="mt-8">
-            <ButtonLink href="/about/" variant="primary" size="lg">
-              About Us
-            </ButtonLink>
+            <Link
+              href="/about/"
+              className="inline-flex items-center gap-2 rounded-md border border-[#293746] bg-[#1C2733] px-6 py-3 text-sm font-bold text-[#F5F7FA] transition-colors hover:border-[#F28C28] hover:bg-[#F28C28] hover:text-[#0B0F14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28]"
+            >
+              Learn More About Us
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

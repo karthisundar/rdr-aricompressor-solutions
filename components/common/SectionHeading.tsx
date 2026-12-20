@@ -1,59 +1,33 @@
-import type { ReactNode } from "react";
-import { cn } from "@/lib/utils";
-
-type Props = {
-  eyebrow?: string;
-  title: string;
-  description?: string;
-  align?: "left" | "center";
-  dark?: boolean;
-  className?: string;
-};
-
 export function SectionHeading({
   eyebrow,
   title,
   description,
   align = "center",
-  dark,
-  className,
-}: Props) {
+  dark = true,
+}: {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  align?: "center" | "left";
+  dark?: boolean;
+}) {
+  const isLeft = align === "left";
+  void dark;
   return (
-    <div
-      className={cn(
-        "max-w-3xl",
-        align === "center" ? "mx-auto text-center" : "text-left",
-        className
-      )}
-    >
-      {eyebrow ? (
-        <p
-          className={
-            "mb-3 text-sm font-semibold uppercase tracking-[0.18em] " +
-            (dark ? "text-brand-light" : "text-brand")
-          }
-        >
+    <div className={isLeft ? "max-w-2xl" : "mx-auto max-w-2xl text-center"}>
+      {eyebrow && (
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#F28C28]">
           {eyebrow}
         </p>
-      ) : null}
-      <h2
-        className={cn(
-          "text-3xl font-bold tracking-tight sm:text-4xl",
-          dark ? "text-white" : "text-heading"
-        )}
-      >
+      )}
+      <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#F5F7FA] sm:text-4xl">
         {title}
       </h2>
-      {description ? (
-        <p
-          className={cn(
-            "mt-4 text-base leading-relaxed sm:text-lg",
-            dark ? "text-white/70" : "text-muted2"
-          )}
-        >
+      {description && (
+        <p className="mt-3 text-base leading-relaxed text-[#A7B3C2]">
           {description}
         </p>
-      ) : null}
+      )}
     </div>
   );
 }

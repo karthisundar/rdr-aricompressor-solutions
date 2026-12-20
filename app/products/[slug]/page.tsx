@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PageHero } from "@/components/layout/PageHero";
-import { ButtonLink } from "@/components/common/Button";
-import { CtaBanner } from "@/components/common/CtaBanner";
-import { Reveal } from "@/components/common/Reveal";
+import { CheckCircle2, MessageCircle, Phone, ArrowLeft } from "lucide-react";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { ProductGallery } from "@/components/products/ProductGallery";
+import { ProductCard } from "@/components/products/ProductCard";
+import { ProductBrochureDownload } from "@/components/products/ProductBrochureDownload";
+import { HomeCtaSection } from "@/components/home/HomeCtaSection";
 import { JsonLd } from "@/components/common/JsonLd";
 import { buildMetadata } from "@/lib/metadata";
-import { breadcrumbSchema } from "@/lib/structured-data";
+import { breadcrumbSchema, productSchema } from "@/lib/structured-data";
 import { products } from "@/data/products";
-import { CheckCircle2, ArrowRight } from "lucide-react";
+import { businessConfig } from "@/config/business";
+import { whatsappUrl, whatsappMessages } from "@/lib/whatsapp";
 
 type Params = { slug: string };
 
@@ -23,128 +25,213 @@ export function generateMetadata({ params }: { params: Params }): Metadata {
   if (!product) return {};
   return buildMetadata({
     path: `/products/${product.slug}/`,
-    title: `${product.name} | RDR Air Solutions`,
-    description: product.description,
-    keywords: [product.name.toLowerCase(), "air compressor Chennai", "industrial compressor supplier"],
+    title: `${product.name} | RDR Air Solutions Chennai`,
+    description: product.shortDescription,
   });
 }
-
-const crumbs = (name: string, slug: string) => [
-  { name: "Home", href: "/" },
-  { name: "Products", href: "/products/" },
-  { name, href: `/products/${slug}/` },
-];
 
 export default function ProductDetailPage({ params }: { params: Params }) {
   const product = products.find((p) => p.slug === params.slug);
   if (!product) notFound();
 
-  const others = products.filter((p) => p.slug !== product.slug).slice(0, 3);
+  const crumbs = [
+    { name: "Home", href: "/" },
+    { name: "Products", href: "/products/" },
+    { name: product.name, href: `/products/${product.slug}/` },
+  ];
+
+  const galleryImages =
+    product.gallery && product.gallery.length > 0
+      ? product.gallery
+      : [{ src: product.image, alt: product.imageAlt }];
+
+  const related = (product.relatedProducts ?? [])
+    .map((slug) => products.find((p) => p.slug === slug))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+  const fallbackRelated =
+    related.length > 0
+      ? related
+      : products.filter((p) => p.slug !== product.slug).slice(0, 3);
 
   return (
     <>
+      <JsonLd id="schema-breadcrumb-product" data={breadcrumbSchema(crumbs)} />
       <JsonLd
-        id="schema-breadcrumb-product"
-        data={breadcrumbSchema(crumbs(product.name, product.slug))}
-      />
-      <PageHero
-        title={product.name}
-        description={product.description}
-        crumbs={crumbs(product.name, product.slug)}
-        image={product.image}
-        imageAlt={product.imageAlt}
+        id="schema-product"
+        data={productSchema({
+          name: product.name,
+          description: product.shortDescription,
+          image: product.image,
+          slug: product.slug,
+          category: product.category,
+        })}
       />
 
-      <section className="bg-background py-16 sm:py-24">
-        <div className="container-wide grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-lg shadow-lg">
-              <Image
-                src={product.image}
-                alt={product.imageAlt}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-brand">
-              Product Category
-            </p>
-            <h2 className="text-3xl font-bold tracking-tight text-heading sm:text-4xl">
+      <div className="border-b border-[#293746] bg-[#111820] py-4">
+        <div className="container-wide flex flex-wrap items-center justify-between gap-2">
+          <Breadcrumbs items={crumbs} />
+          <Link
+            href="/products/"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F28C28] hover:underline"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
+            Back to All Products
+          </Link>
+        </div>
+      </div>
+
+      <section className="bg-[#0B0F14] py-12 sm:py-16 lg:py-20">
+        <div className="container-wide grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-6">
+            <ProductGallery images={galleryImages} imageFit={product.imageFit} />
+          </div>
+
+          <div className="lg:col-span-6">
+            <span className="inline-block rounded-full border border-[#3C82C5]/40 bg-[#3C82C5]/15 px-3 py-1 text-xs font-bold uppercase tracking-[0.1em] text-[#5A9BD8]">
+              {product.category}
+            </span>
+            <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#F5F7FA] sm:text-4xl">
               {product.name}
-            </h2>
-            <p className="mt-5 text-base leading-relaxed text-muted2">
+            </h1>
+            <p className="mt-4 text-base leading-relaxed text-[#A7B3C2]">
               {product.description}
             </p>
-            <p className="mt-4 text-base leading-relaxed text-muted2">
-              Our team helps you select the right configuration for your
-              application, taking into account air demand, duty cycle,
-              pressure, energy efficiency and available space. We also handle
-              installation, commissioning and ongoing support, so the equipment
-              keeps performing long after delivery.
-            </p>
-            <ul className="mt-6 space-y-3">
-              {[
-                "Application-based equipment selection",
-                "Installation and commissioning support",
-                "Genuine spare parts and consumables",
-                "Servicing and preventive maintenance",
-              ].map((point) => (
-                <li key={point} className="flex items-start gap-3 text-base text-ink">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand" aria-hidden />
-                  {point}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6 rounded-md border border-border bg-secondary p-4 text-sm text-muted2">
-              Note: Product categories, models and specifications shown are
-              indicative and editable placeholders. Contact us for current
-              availability and technical details.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/contact/" size="lg">
-                Request a Quote
-              </ButtonLink>
-              <ButtonLink href="/services/" variant="outline" size="lg">
-                Explore Our Services
-              </ButtonLink>
+
+            {/* Technical Specifications */}
+            <div className="mt-8">
+              <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-[#F28C28]">
+                Technical Specifications
+              </h2>
+              {product.specifications && product.specifications.length > 0 ? (
+                <div className="mt-3 overflow-x-auto rounded-xl border border-[#293746]">
+                  <table className="w-full min-w-[260px] text-sm">
+                    <tbody className="divide-y divide-[#293746]">
+                      {product.specifications.map((spec) => (
+                        <tr
+                          key={spec.label}
+                          className="bg-[#151E28] odd:bg-[#111820]"
+                        >
+                          <th
+                            scope="row"
+                            className="w-1/2 px-4 py-3 text-left font-semibold text-[#F5F7FA]"
+                          >
+                            {spec.label}
+                          </th>
+                          <td className="px-4 py-3 font-medium text-[#A7B3C2]">
+                            {spec.value}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <p className="mt-3 rounded-lg border border-[#293746] bg-[#151E28] px-4 py-3.5 text-sm text-[#A7B3C2]">
+                  Contact our team for product specifications and configuration
+                  details.
+                </p>
+              )}
             </div>
-          </Reveal>
+
+            {/* Key Features */}
+            {product.features && product.features.length > 0 && (
+              <div className="mt-8">
+                <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-[#F28C28]">
+                  Key Features
+                </h2>
+                <ul className="mt-3 space-y-2.5">
+                  {product.features.map((f) => (
+                    <li
+                      key={f}
+                      className="flex items-start gap-2.5 text-sm text-[#F5F7FA]"
+                    >
+                      <CheckCircle2
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#F28C28]"
+                        aria-hidden
+                      />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div className="mt-8 grid gap-5 sm:grid-cols-2">
+              {product.benefits && product.benefits.length > 0 && (
+                <div className="rounded-xl border border-[#293746] bg-[#151E28] p-5">
+                  <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-[#3C82C5]">
+                    Benefits
+                  </h2>
+                  <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[#A7B3C2] sm:text-sm">
+                    {product.benefits.map((b) => (
+                      <li key={b}>• {b}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {product.applications && product.applications.length > 0 && (
+                <div className="rounded-xl border border-[#293746] bg-[#151E28] p-5">
+                  <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-[#3C82C5]">
+                    Typical Applications
+                  </h2>
+                  <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[#A7B3C2] sm:text-sm">
+                    {product.applications.map((a) => (
+                      <li key={a}>• {a}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+
+            {/* Brochure Download (renders only when a real Google Drive PDF is active) */}
+            <ProductBrochureDownload
+              productSlug={product.slug}
+              category={product.category}
+            />
+
+            <div className="mt-8 flex flex-col gap-3 border-t border-[#293746] pt-6 sm:flex-row">
+              <a
+                href={whatsappUrl(
+                  whatsappMessages.product(
+                    product.name,
+                    product.category,
+                    product.slug
+                  )
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-[#22C55E] px-6 py-3.5 text-sm font-bold text-[#0B0F14] transition-colors hover:bg-[#16A34A] hover:text-white"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden />
+                Enquire on WhatsApp
+              </a>
+              <a
+                href={businessConfig.phoneHref}
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-[#F28C28] bg-[#151E28] px-6 py-3.5 text-sm font-bold text-[#F28C28] transition-colors hover:bg-[#F28C28] hover:text-[#0B0F14]"
+              >
+                <Phone className="h-4 w-4" aria-hidden />
+                Call {businessConfig.phone}
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="bg-lightbg py-16 sm:py-24">
+      <section className="border-t border-[#293746] bg-[#111820] py-16 sm:py-20">
         <div className="container-wide">
-          <h2 className="text-center text-2xl font-bold text-heading sm:text-3xl">
-            Other Product Categories
+          <h2 className="font-display text-2xl font-extrabold text-[#F5F7FA] sm:text-3xl">
+            Related Products
           </h2>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {others.map((other) => (
-              <Link
-                key={other.slug}
-                href={`/products/${other.slug}/`}
-                className="group rounded-lg border border-border bg-card p-6 shadow-sm transition-shadow hover:shadow-md"
-              >
-                <h3 className="text-lg font-bold text-heading group-hover:text-brand">
-                  {other.name}
-                </h3>
-                <p className="mt-2 line-clamp-2 text-sm text-muted2">
-                  {other.description}
-                </p>
-                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand">
-                  Learn More
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
-                </span>
-              </Link>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {fallbackRelated.map((rel) => (
+              <ProductCard key={rel.id} product={rel} />
             ))}
           </div>
         </div>
       </section>
 
-      <CtaBanner />
+      <HomeCtaSection />
     </>
   );
 }

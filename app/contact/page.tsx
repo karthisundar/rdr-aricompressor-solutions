@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/layout/PageHero";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { SectionHeading } from "@/components/common/SectionHeading";
-import { Reveal } from "@/components/common/Reveal";
 import { JsonLd } from "@/components/common/JsonLd";
 import { buildMetadata } from "@/lib/metadata";
 import { breadcrumbSchema } from "@/lib/structured-data";
@@ -15,19 +14,14 @@ import {
   MessageCircle,
   Navigation,
   User,
+  Clock,
 } from "lucide-react";
 
 export const metadata: Metadata = buildMetadata({
   path: "/contact/",
-  title: "Contact RDR Air Solutions | Air Compressor Support in Chennai",
+  title: "Contact RDR Air Solutions | 24/7 Air Compressor Support in Chennai",
   description:
-    "Contact RDR Air Solutions in Vanagaram, Chennai for air compressor sales, service, rental and spare parts. Phone, email, WhatsApp and enquiry form.",
-  keywords: [
-    "contact RDR Air Solutions",
-    "air compressor contact Chennai",
-    "compressor company Vanagaram",
-    "air compressor enquiry Chennai",
-  ],
+    "Contact RDR Air Solutions in Vanagaram, Chennai for industrial air compressors, 24/7 piston and screw compressor service, maintenance, and spare parts.",
 });
 
 const crumbs = [
@@ -35,113 +29,139 @@ const crumbs = [
   { name: "Contact Us", href: "/contact/" },
 ];
 
-const HERO_IMAGE =
-  "https://images.pexels.com/photos/37668423/pexels-photo-37668423.jpeg?auto=compress&cs=tinysrgb&w=1600";
-
 export default function ContactPage() {
   return (
     <>
       <JsonLd id="schema-breadcrumb-contact" data={breadcrumbSchema(crumbs)} />
-      <PageHero
-        title="Contact Us"
-        description="Talk to our team about compressor sales, service, rental or spare parts — we're ready to help."
-        crumbs={crumbs}
-        image={HERO_IMAGE}
-        imageAlt="Engineer examining heavy machinery at an industrial site"
-      />
 
-      <section className="bg-background py-16 sm:py-24">
-        <div className="container-wide grid gap-12 lg:grid-cols-5 lg:gap-16">
-          <Reveal className="lg:col-span-2">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-brand">
-              Contact Details
+      <section className="border-b border-[#293746] bg-[#111820] py-12 sm:py-16">
+        <div className="container-wide">
+          <Breadcrumbs items={crumbs} />
+          <div className="mt-4 max-w-3xl">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#F28C28]">
+              Contact Us
             </p>
-            <h2 className="text-3xl font-bold tracking-tight text-heading sm:text-4xl">
+            <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#F5F7FA] sm:text-4xl lg:text-5xl">
               Reach RDR Air Solutions
-            </h2>
-            <ul className="mt-8 space-y-5">
-              <li className="flex gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-brand/10 text-brand">
+            </h1>
+            <p className="mt-4 text-base leading-relaxed text-[#A7B3C2] sm:text-lg">
+              Talk to our Vanagaram, Chennai team about industrial air
+              compressors, spare parts, and 24/7 piston and screw compressor
+              service support.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-[#293746] bg-[#0B0F14] py-12 sm:py-16 lg:py-20">
+        <div className="container-wide grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="space-y-6 lg:col-span-5">
+            <div className="inline-flex items-center gap-2 rounded-md border border-[#F28C28]/40 bg-[#F28C28]/10 px-3.5 py-2 text-xs font-bold text-[#F28C28]">
+              <Clock className="h-4 w-4 shrink-0" aria-hidden />
+              <span>{businessConfig.serviceBadge}</span>
+            </div>
+
+            <div className="space-y-5 rounded-xl border border-[#293746] bg-[#151E28] p-5 sm:p-6">
+              <div className="flex gap-3.5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#3C82C5]/30 bg-[#3C82C5]/15 text-[#3C82C5]">
                   <MapPin className="h-5 w-5" aria-hidden />
                 </span>
-                <div>
-                  <h3 className="text-sm font-bold text-heading">Office Address</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted2">
-                    {businessConfig.address.street},
-                    <br />
-                    {businessConfig.address.city} – {businessConfig.address.postalCode},
-                    <br />
-                    {businessConfig.address.state}, {businessConfig.address.country}
+                <div className="min-w-0">
+                  <h2 className="text-sm font-bold text-[#F5F7FA]">
+                    Office Address
+                  </h2>
+                  <p className="mt-1 text-sm leading-relaxed text-[#A7B3C2]">
+                    {businessConfig.address.street},{" "}
+                    {businessConfig.address.city} –{" "}
+                    {businessConfig.address.postalCode},{" "}
+                    {businessConfig.address.state},{" "}
+                    {businessConfig.address.country}
                   </p>
                   <a
                     href={businessConfig.mapsDirectionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline"
+                    className="mt-2 inline-flex items-center gap-1.5 text-sm font-bold text-[#F28C28] hover:underline"
                   >
                     <Navigation className="h-3.5 w-3.5" aria-hidden />
                     Get Directions
                   </a>
                 </div>
-              </li>
-              <li className="flex gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-brand/10 text-brand">
+              </div>
+
+              <div className="flex gap-3.5 border-t border-[#293746] pt-5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#F28C28]/30 bg-[#F28C28]/15 text-[#F28C28]">
                   <Phone className="h-5 w-5" aria-hidden />
                 </span>
-                <div>
-                  <h3 className="text-sm font-bold text-heading">Phone</h3>
-                  <a
-                    href={businessConfig.phoneHref}
-                    className="mt-1 block text-sm font-semibold text-brand hover:underline"
-                  >
-                    {businessConfig.phone}
-                  </a>
+                <div className="min-w-0">
+                  <h2 className="text-sm font-bold text-[#F5F7FA]">
+                    Phone Numbers
+                  </h2>
+                  <ul className="mt-1.5 space-y-1.5 text-sm">
+                    {businessConfig.phoneNumbers.map((p) => (
+                      <li key={p.label}>
+                        <a
+                          href={p.href}
+                          className="font-semibold text-[#F5F7FA] hover:text-[#F28C28]"
+                        >
+                          {p.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </li>
-              <li className="flex gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-brand/10 text-brand">
+              </div>
+
+              <div className="flex gap-3.5 border-t border-[#293746] pt-5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#3C82C5]/30 bg-[#3C82C5]/15 text-[#3C82C5]">
                   <Mail className="h-5 w-5" aria-hidden />
                 </span>
-                <div>
-                  <h3 className="text-sm font-bold text-heading">Email</h3>
+                <div className="min-w-0">
+                  <h2 className="text-sm font-bold text-[#F5F7FA]">Email</h2>
                   <a
                     href={`mailto:${businessConfig.email}`}
-                    className="mt-1 block text-sm font-semibold text-brand hover:underline"
+                    className="mt-1 block break-all text-sm font-semibold text-[#F28C28] hover:underline"
                   >
                     {businessConfig.email}
                   </a>
                 </div>
-              </li>
-              <li className="flex gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-brand/10 text-brand">
+              </div>
+
+              <div className="flex gap-3.5 border-t border-[#293746] pt-5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#22C55E]/30 bg-[#22C55E]/15 text-[#22C55E]">
                   <MessageCircle className="h-5 w-5" aria-hidden />
                 </span>
-                <div>
-                  <h3 className="text-sm font-bold text-heading">WhatsApp</h3>
+                <div className="min-w-0">
+                  <h2 className="text-sm font-bold text-[#F5F7FA]">WhatsApp</h2>
                   <a
                     href={whatsappUrl(whatsappMessages.general)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-1 block text-sm font-semibold text-brand hover:underline"
+                    className="mt-1 block text-sm font-bold text-[#22C55E] hover:underline"
                   >
-                    Chat with our team
+                    Chat with our team on WhatsApp
                   </a>
                 </div>
-              </li>
-            </ul>
+              </div>
+            </div>
 
-            <div className="mt-8 rounded-lg border border-border bg-secondary p-6">
-              <h3 className="flex items-center gap-2 text-sm font-bold text-heading">
-                <User className="h-4 w-4 text-brand" aria-hidden />
+            <div className="rounded-xl border border-[#293746] bg-[#151E28] p-5 sm:p-6">
+              <h2 className="flex items-center gap-2 text-sm font-bold text-[#F5F7FA]">
+                <User className="h-4 w-4 text-[#F28C28]" aria-hidden />
                 Contact Persons
-              </h3>
+              </h2>
               <ul className="mt-3 space-y-2.5">
                 {businessConfig.contactPersons.map((person) => (
-                  <li key={person.name} className="flex items-center justify-between gap-4 text-sm">
-                    <span className="font-medium text-ink">{person.name}</span>
+                  <li
+                    key={person.name}
+                    className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm"
+                  >
+                    <span className="font-medium text-[#A7B3C2]">
+                      {person.name}
+                    </span>
                     <a
                       href={person.phoneHref}
-                      className="font-semibold text-brand hover:underline"
+                      className="whitespace-nowrap font-semibold text-[#F28C28] hover:underline"
                     >
                       {person.phone}
                     </a>
@@ -149,40 +169,29 @@ export default function ContactPage() {
                 ))}
               </ul>
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.1} className="lg:col-span-3">
-            <h2 className="text-2xl font-bold text-heading sm:text-3xl">
-              Send Us Your Enquiry
-            </h2>
-            <p className="mt-2 text-sm text-muted2">
-              Fill in the form and we&apos;ll open WhatsApp with your message
-              prefilled.
-            </p>
-            <div className="mt-6">
-              <EnquiryForm />
-            </div>
-          </Reveal>
+          <div className="lg:col-span-7">
+            <EnquiryForm idPrefix="contact-page" />
+          </div>
         </div>
       </section>
 
-      <section className="bg-lightbg pb-16 sm:pb-24">
+      <section className="bg-[#111820] py-14 sm:py-20">
         <div className="container-wide">
           <SectionHeading
             eyebrow="Find Us"
             title="Our Location in Chennai"
-            description="Mettukuppam, Vanagaram — well connected to the city's industrial corridors."
+            description="Mettukuppam, Vanagaram — well connected to Chennai's industrial corridors."
           />
-          <div className="mt-10 overflow-hidden rounded-lg border border-border shadow-sm">
+          <div className="mt-10 overflow-hidden rounded-xl border border-[#293746] bg-[#151E28] shadow-xl">
             <iframe
               title="RDR Air Solutions location - Mettukuppam, Vanagaram, Chennai"
               src={businessConfig.mapsEmbedUrl}
-              width="100%"
-              height="420"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen
-              className="border-0"
+              className="h-[320px] w-full border-0 sm:h-[420px]"
             />
           </div>
         </div>
