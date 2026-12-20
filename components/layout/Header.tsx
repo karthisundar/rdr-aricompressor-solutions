@@ -51,6 +51,17 @@ const navItems = [
   { label: "Contact", href: "/contact/" },
 ];
 
+// Temporary visibility filter — set back to `navItems` to restore all menu items
+const VISIBLE_NAV_LABELS: Record<string, string> = {
+  Home: "Home",
+  "About Us": "About",
+  Contact: "Contact Us",
+};
+
+const visibleNavItems = navItems
+  .filter((item) => item.label in VISIBLE_NAV_LABELS)
+  .map((item) => ({ ...item, displayLabel: VISIBLE_NAV_LABELS[item.label] }));
+
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -128,7 +139,7 @@ export function Header() {
 
         <nav aria-label="Main navigation" className="hidden xl:block">
           <ul className="flex items-center gap-0.5 xl:gap-1">
-            {navItems.map((entry) => {
+            {visibleNavItems.map((entry) => {
               const hasDrop = Boolean(entry.dropdown);
               const isActive =
                 entry.href === "/"
@@ -151,7 +162,7 @@ export function Header() {
                       aria-haspopup={hasDrop ? "true" : undefined}
                       aria-expanded={hasDrop ? openDropdown === entry.label : undefined}
                     >
-                      {entry.label}
+                      {entry.displayLabel}
                     </Link>
                     {hasDrop && (
                       <button
@@ -273,7 +284,7 @@ export function Header() {
       >
         <nav aria-label="Mobile navigation" className="container-wide py-4">
           <ul className="space-y-1">
-            {navItems.map((entry) => (
+            {visibleNavItems.map((entry) => (
               <li key={entry.label}>
                 {entry.dropdown ? (
                   <div>
@@ -282,7 +293,7 @@ export function Header() {
                         href={entry.href}
                         className="text-base font-semibold text-[#F5F7FA] hover:text-[#F28C28]"
                       >
-                        {entry.label}
+                        {entry.displayLabel}
                       </Link>
                       <button
                         type="button"
@@ -319,7 +330,7 @@ export function Header() {
                     href={entry.href}
                     className="block rounded-md px-3 py-2.5 text-base font-semibold text-[#F5F7FA] hover:bg-[#1C2733] hover:text-[#F28C28]"
                   >
-                    {entry.label}
+                    {entry.displayLabel}
                   </Link>
                 )}
               </li>
