@@ -1,22 +1,27 @@
 import { businessConfig } from "@/config/business";
 import { siteConfig } from "@/config/site";
 
+export const WHATSAPP_NUMBER = businessConfig.whatsappNumber.replace(/\D/g, "");
+export const WHATSAPP_BASE_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
+
+export const createWhatsAppEnquiryUrl = (message: string): string => {
+  return `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(message)}`;
+};
+
 export function generateWhatsAppUrl(message: string): string {
-  const phoneNumber = businessConfig.whatsappNumber.replace(/\D/g, "");
-  return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+  return createWhatsAppEnquiryUrl(message);
 }
 
 // Alias for backward compatibility with existing imports
-export const whatsappUrl = generateWhatsAppUrl;
+export const whatsappUrl = createWhatsAppEnquiryUrl;
 
 export const whatsappMessages = {
   general: [
     "Hello RDR Air Solutions,",
     "",
-    "I would like to enquire about your industrial air compressor solutions and service support.",
+    "I would like to make an enquiry about your industrial air compressor solutions and service support.",
     "",
-    "Please share more details.",
-    "Thank you.",
+    "Please contact me regarding this enquiry.",
   ].join("\n"),
 
   product: (productName: string, category?: string, slug?: string) => {
@@ -31,7 +36,7 @@ export const whatsappMessages = {
     lines.push(
       "",
       "Please share the specifications, pricing, and availability.",
-      "Thank you."
+      "Please contact me regarding this enquiry."
     );
     return lines.join("\n");
   },
@@ -46,8 +51,7 @@ export const whatsappMessages = {
     if (compressorType) lines.push(`Compressor Type: ${compressorType}`);
     lines.push(
       "",
-      "Please contact me regarding service availability and support.",
-      "Thank you."
+      "Please contact me regarding service availability and support."
     );
     return lines.join("\n");
   },
@@ -57,7 +61,6 @@ export const whatsappMessages = {
     "",
     "I would like to enquire about industrial air compressor rental options.",
     "Please share availability and pricing.",
-    "Thank you.",
   ].join("\n"),
 
   spareParts: (partCategory?: string, productName?: string) => {
@@ -70,8 +73,7 @@ export const whatsappMessages = {
     if (productName) lines.push(`Part / Item: ${productName}`);
     lines.push(
       "",
-      "Please share availability, compatibility guidance, and pricing.",
-      "Thank you."
+      "Please share availability, compatibility guidance, and pricing."
     );
     return lines.join("\n");
   },
@@ -81,6 +83,7 @@ export const whatsappMessages = {
     company?: string;
     mobile: string;
     email?: string;
+    location?: string;
     category?: string;
     productName?: string;
     message: string;
@@ -88,15 +91,18 @@ export const whatsappMessages = {
     const lines = [
       "Hello RDR Air Solutions,",
       "",
-      "I would like to submit an enquiry:",
+      "I would like to make an enquiry.",
+      "",
       `Name: ${data.name}`,
+      `Company: ${data.company || "-"}`,
+      `Mobile: ${data.mobile}`,
+      `Email: ${data.email || "-"}`,
+      `Location: ${data.location || "-"}`,
+      `Product / Service: ${data.productName ? `${data.category || ""} — ${data.productName}`.trim() : data.category || "-"}`,
+      `Enquiry: ${data.message}`,
+      "",
+      "Please contact me regarding this enquiry.",
     ];
-    if (data.company) lines.push(`Company: ${data.company}`);
-    lines.push(`Mobile: ${data.mobile}`);
-    if (data.email) lines.push(`Email: ${data.email}`);
-    if (data.category) lines.push(`Product Category: ${data.category}`);
-    if (data.productName) lines.push(`Product / Service: ${data.productName}`);
-    lines.push(`Message: ${data.message}`, "", "Please contact me with further details.", "Thank you.");
     return lines.join("\n");
   },
 };

@@ -5,8 +5,8 @@ export const businessConfig = {
   phone: "+91 88070 68828",
   phoneHref: "tel:+918807068828",
   email: "rdrairsolutions@gmail.com",
-  // Configurable WhatsApp number (digits only with country code, no + or spaces)
-  whatsappNumber: "918807068828",
+  // Confirmed central WhatsApp number (digits only with country code, no + or spaces)
+  whatsappNumber: "919362613559",
   phoneNumbers: [
     { label: "+91 85318 35531", href: "tel:+918531835531", person: "P Ramesh" },
     { label: "+91 88070 68828", href: "tel:+918807068828", person: "D Rajadurai" },

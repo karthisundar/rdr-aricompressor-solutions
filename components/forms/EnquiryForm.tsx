@@ -17,6 +17,7 @@ type FormFields = {
   company: string;
   mobile: string;
   email: string;
+  location: string;
   enquiryType: string;
   category: string;
   productName: string;
@@ -28,8 +29,9 @@ const initialFields: FormFields = {
   company: "",
   mobile: "",
   email: "",
+  location: "",
   enquiryType: "Product Enquiry",
-  category: "Screw Air Compressors",
+  category: "Fixed Speed Screw Air Compressors",
   productName: "",
   message: "",
 };
@@ -90,21 +92,18 @@ export function EnquiryForm({
     const lines = [
       "Hello RDR Air Solutions,",
       "",
-      `Enquiry Type: ${fields.enquiryType}`,
-      `Full Name: ${fields.fullName.trim()}`,
-    ];
-    if (fields.company.trim()) lines.push(`Company: ${fields.company.trim()}`);
-    lines.push(`Mobile: ${fields.mobile.trim()}`);
-    if (fields.email.trim()) lines.push(`Email: ${fields.email.trim()}`);
-    if (fields.category) lines.push(`Product Category: ${fields.category}`);
-    if (fields.productName.trim())
-      lines.push(`Product Name: ${fields.productName.trim()}`);
-    lines.push(
-      `Message: ${fields.message.trim()}`,
+      "I would like to make an enquiry.",
       "",
-      "Please contact me with further details.",
-      "Thank you."
-    );
+      `Name: ${fields.fullName.trim()}`,
+      `Company: ${fields.company.trim() || "-"}`,
+      `Mobile: ${fields.mobile.trim()}`,
+      `Email: ${fields.email.trim() || "-"}`,
+      `Location: ${fields.location.trim() || "-"}`,
+      `Product / Service: ${fields.category}${fields.productName.trim() ? ` (${fields.productName.trim()})` : ""}`,
+      `Enquiry: ${fields.message.trim()}`,
+      "",
+      "Please contact me regarding this enquiry.",
+    ];
 
     const url = whatsappUrl(lines.join("\n"));
     window.open(url, "_blank", "noopener,noreferrer");
@@ -232,6 +231,21 @@ export function EnquiryForm({
               {errors.email}
             </p>
           )}
+        </div>
+
+        <div>
+          <label htmlFor={`${idPrefix}-location`} className={labelClass}>
+            Location / City
+          </label>
+          <input
+            id={`${idPrefix}-location`}
+            type="text"
+            autoComplete="address-level2"
+            value={fields.location}
+            onChange={update("location")}
+            placeholder="e.g. Chennai, Thiruvallur, Kanchipuram"
+            className={inputClass}
+          />
         </div>
 
         <div>
