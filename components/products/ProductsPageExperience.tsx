@@ -496,88 +496,106 @@ export function ProductsPageExperience() {
         </div>
       </section>
 
-      {/* 5. Full-Width "The RDR Subsystem & Features" Interactive Hotspot Showcase */}
+      {/* 5. Full-Width "The RDR Subsystem & Features" Interactive Showcase */}
       <section className="bg-black pt-16 sm:pt-24">
-        <div className="container-wide pb-14 text-center sm:pb-20">
+        <div className="container-wide pb-12 text-center sm:pb-16">
           <h2 className="font-display text-3xl font-medium tracking-tight text-white sm:text-4xl lg:text-[42px]">
             The RDR Subsystem &amp; Features
           </h2>
         </div>
 
-        <div className="container-wide pb-16">
-          <div className="relative mx-auto aspect-[3/4] max-h-[680px] w-full max-w-[540px] rounded-xl border border-[#293746] bg-black sm:aspect-[4/5] lg:aspect-[4/3] lg:max-w-[900px]">
-            <div className="relative h-full w-full overflow-hidden rounded-xl bg-black">
-              <Image
-                src="/images/spare-parts-support/internal-separator-assembly.jpeg"
-                alt="Internal oil separator tank, spin-on filter, and intake housing assembly"
-                fill
-                sizes="(max-width: 1024px) 100vw, 900px"
-                className="object-contain"
-              />
+        <div
+          className="w-full border-y border-[#293746] py-10 sm:py-14 lg:py-16"
+          style={{ background: CONCRETE_BG }}
+        >
+          <div className="container-wide grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+            {/* Left — Complete Uncropped Internal Assembly with Pulsing Hotspots */}
+            <div className="mx-auto w-full max-w-[460px] lg:col-span-6 lg:max-w-[520px]">
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-lg border-2 border-black/30 bg-[#0B0F14] shadow-2xl">
+                <Image
+                  src="/images/spare-parts-support/internal-separator-assembly.jpeg"
+                  alt="Internal oil separator tank, spin-on filter, and intake housing assembly"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 520px"
+                  className="object-cover"
+                />
+
+                {HOTSPOTS.map((spot, idx) => {
+                  const active = spot.id === activeHotspot;
+                  return (
+                    <button
+                      key={spot.id}
+                      type="button"
+                      onClick={() => setActiveHotspot(spot.id)}
+                      onMouseEnter={() => setActiveHotspot(spot.id)}
+                      aria-label={`Inspect ${idx + 1}: ${spot.title}`}
+                      aria-pressed={active}
+                      style={{ left: spot.x, top: spot.y }}
+                      className="absolute z-20 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28] sm:h-10 sm:w-10"
+                    >
+                      <span
+                        aria-hidden
+                        className={`absolute h-6 w-6 rounded-full bg-[#F28C28] opacity-75 ${
+                          active ? "animate-ping" : ""
+                        }`}
+                      />
+                      <span
+                        aria-hidden
+                        className={`relative flex h-6 w-6 items-center justify-center rounded-full border-2 border-white text-[11px] font-extrabold text-white shadow-md transition-transform ${
+                          active
+                            ? "scale-110 bg-[#F28C28]"
+                            : "bg-[#111820]/90 hover:scale-110 hover:bg-[#F28C28]"
+                        }`}
+                      >
+                        {idx + 1}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            {HOTSPOTS.map((spot) => {
-              const active = spot.id === activeHotspot;
-              const tooltipPos =
-                spot.side === "right"
-                  ? "left-full ml-3 top-1/2 -translate-y-1/2"
-                  : "right-full mr-3 top-1/2 -translate-y-1/2";
-              return (
-                <div
-                  key={spot.id}
-                  style={{ left: spot.x, top: spot.y }}
-                  className="absolute z-20 -translate-x-1/2 -translate-y-1/2"
-                  onMouseEnter={() => setActiveHotspot(spot.id)}
-                >
+            {/* Right — Synchronized Interactive Component Cards */}
+            <div className="space-y-3.5 lg:col-span-6">
+              {HOTSPOTS.map((spot, idx) => {
+                const active = spot.id === activeHotspot;
+                return (
                   <button
+                    key={spot.id}
                     type="button"
-                    onClick={() => setActiveHotspot(active ? "" : spot.id)}
-                    aria-label={`Inspect ${spot.title}`}
-                    aria-expanded={active}
-                    className="relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28] sm:h-11 sm:w-11"
-                  >
-                    <span
-                      aria-hidden
-                      className="absolute h-4 w-4 animate-ping rounded-full bg-[#F28C28] opacity-75 sm:h-6 sm:w-6"
-                    />
-                    <span
-                      aria-hidden
-                      className={`relative h-4 w-4 rounded-full border-2 border-white transition-transform sm:h-6 sm:w-6 ${
-                        active ? "scale-110 bg-[#F28C28]" : "bg-[#F28C28]/90 hover:scale-110"
-                      }`}
-                    />
-                  </button>
-
-                  {/* Anchored Floating Tooltip (Desktop/Tablet) */}
-                  <div
-                    role="region"
-                    aria-label={spot.title}
-                    className={`hidden w-60 rounded-md border border-[#F28C28]/70 bg-[#0B0F14]/95 p-4 text-left shadow-2xl backdrop-blur-sm transition-all duration-200 sm:absolute sm:block ${tooltipPos} ${
+                    onClick={() => setActiveHotspot(spot.id)}
+                    onMouseEnter={() => setActiveHotspot(spot.id)}
+                    className={`flex w-full items-start gap-4 rounded-lg border p-4 text-left transition-all duration-300 sm:p-5 ${
                       active
-                        ? "pointer-events-auto scale-100 opacity-100"
-                        : "pointer-events-none scale-95 opacity-0"
+                        ? "border-[#F28C28] bg-[#0B0F14] shadow-xl shadow-black/40"
+                        : "border-black/25 bg-[#0B0F14]/80 hover:border-[#F28C28]/60 hover:bg-[#0B0F14]"
                     }`}
                   >
-                    <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#F28C28]">
-                      {spot.title}
-                    </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#E5E7EB]">
-                      {spot.text}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Mobile Active Callout Card */}
-          <div className="mx-auto mt-4 max-w-[540px] rounded-lg border border-[#F28C28]/60 bg-[#151E28] p-4 sm:hidden">
-            <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#F28C28]">
-              {currentHotspot.title}
-            </p>
-            <p className="mt-1 text-xs leading-relaxed text-[#E5E7EB]">
-              {currentHotspot.text}
-            </p>
+                    <span
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-extrabold transition-colors ${
+                        active
+                          ? "bg-[#F28C28] text-white"
+                          : "border border-white/25 bg-[#1C2733] text-[#F5F7FA]"
+                      }`}
+                    >
+                      {idx + 1}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <h3
+                        className={`text-sm font-bold uppercase tracking-[0.06em] transition-colors sm:text-base ${
+                          active ? "text-[#F28C28]" : "text-white"
+                        }`}
+                      >
+                        {spot.title}
+                      </h3>
+                      <p className="mt-1 text-xs leading-relaxed text-[#CBD5E1] sm:text-sm">
+                        {spot.text}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
