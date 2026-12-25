@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { ScrollReveal } from "@/components/common/ScrollReveal";
+import { BrochureDownloadModal } from "@/components/products/BrochureDownloadModal";
 import { businessConfig } from "@/config/business";
 
 const CONCRETE_BG =
@@ -89,6 +90,22 @@ const RANGE_ITEMS = [
     fit: "contain" as const,
   },
   {
+    id: "piston",
+    group: "Air Compressors" as const,
+    title: "Piston Air Compressors",
+    description:
+      "Dependable reciprocating piston compressors suited for workshops, garages, and intermittent high-pressure duties.",
+    bullets: [
+      "Horizontal tank-mounted design",
+      "DOL starter & pressure switch included",
+      "24/7 piston service support in Chennai",
+    ],
+    image: "/images/piston-compressors/piston-air-compressor.jpeg",
+    imageAlt: "Horizontal reciprocating piston air compressor",
+    href: "/products/piston-air-compressors/",
+    fit: "cover" as const,
+  },
+  {
     id: "dryers",
     group: "Air Treatment" as const,
     title: "Refrigerated Air Dryers",
@@ -141,24 +158,35 @@ const RANGE_ITEMS = [
 const HOTSPOTS = [
   {
     id: "separator",
-    x: "26%",
-    y: "48%",
+    x: "35%",
+    y: "50%",
+    side: "right" as const,
     title: "Oil Separator Tank",
     text: "Separates compressed air and lubricant inside a heavy-duty vertical vessel to help protect downstream lines.",
   },
   {
     id: "filter",
-    x: "58%",
-    y: "19%",
+    x: "56%",
+    y: "17%",
+    side: "left" as const,
     title: "Spin-On Oil Filter",
     text: "Easily accessible spin-on filtration simplifies scheduled preventive maintenance and protects moving components.",
   },
   {
-    id: "airend",
-    x: "76%",
-    y: "63%",
-    title: "Rotary Screw Air-End",
-    text: "Precision core compression assembly supported by local inspection, servicing, and 24/7 breakdown response.",
+    id: "intake",
+    x: "58%",
+    y: "42%",
+    side: "left" as const,
+    title: "Air Intake Filter Housing",
+    text: "Filters ambient dust and particles before air enters the compression chamber for longer component life.",
+  },
+  {
+    id: "valve",
+    x: "66%",
+    y: "66%",
+    side: "left" as const,
+    title: "Control & Air-End Piping",
+    text: "Precision control tubing and discharge piping backed by 24/7 inspection and service support in Chennai.",
   },
 ];
 
@@ -217,7 +245,7 @@ export function ProductsPageExperience() {
     <>
       {/* 1. Full-Bleed Industrial Hero Banner */}
       <section className="relative overflow-hidden border-b border-[#293746] bg-[#0B0F14]">
-        <div className="relative min-h-[380px] sm:min-h-[440px] lg:min-h-[500px]">
+        <div className="relative min-h-[420px] sm:min-h-[500px] lg:min-h-[min(78svh,640px)]">
           <Image
             src="/images/hero/complete-system-installation.jpeg"
             alt="Complete industrial air compressor installation with screw compressor, receiver tank, and air dryer"
@@ -227,7 +255,7 @@ export function ProductsPageExperience() {
             className="object-cover opacity-55"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0B0F14]/95 via-[#0B0F14]/65 to-[#0B0F14]/25" />
-          <div className="container-wide relative flex min-h-[380px] flex-col justify-center py-14 sm:min-h-[440px] lg:min-h-[500px]">
+          <div className="container-wide relative flex min-h-[420px] flex-col justify-center py-14 sm:min-h-[500px] lg:min-h-[min(78svh,640px)]">
             <h1 className="max-w-2xl font-display text-3xl font-extrabold uppercase leading-[1.08] tracking-tight text-white sm:text-5xl">
               Choose The Right System
               <br />
@@ -238,6 +266,11 @@ export function ProductsPageExperience() {
               your real operating demand.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
+              <BrochureDownloadModal
+                brochureTitle="RDR Air Solutions Product Catalog"
+                buttonLabel="Download Catalog"
+                variant="white"
+              />
               <a
                 href="#rdr-range"
                 className="inline-flex items-center gap-2 rounded-sm bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-[#111820] transition-colors hover:bg-[#F28C28] hover:text-[#0B0F14]"
@@ -250,7 +283,7 @@ export function ProductsPageExperience() {
         </div>
       </section>
 
-      {/* 2. Dark Statement + 3-Tile Concrete Studio Strip */}
+      {/* 2. Dark Statement + Seamless Full-Width 3-Tile Studio Strip */}
       <section className="border-b border-[#293746] bg-[#0B0F14] py-14 sm:py-20">
         <div className="container-wide">
           <ScrollReveal>
@@ -263,45 +296,47 @@ export function ProductsPageExperience() {
               A complete compressed air range designed around real factory needs.
             </p>
           </ScrollReveal>
+        </div>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-3">
-            {[
-              {
-                src: "/images/screw-compressors/sl-7-tank-mounted.jpeg",
-                alt: "SL 7 tank-mounted screw compressor with dryer",
-              },
-              {
-                src: "/images/screw-compressors/sl-22-base-mounted.jpeg",
-                alt: "SL 22 base-mounted rotary screw compressor",
-              },
-              {
-                src: "/images/air-dryers/refrigerated-air-dryer.jpeg",
-                alt: "Industrial refrigerated air dryer",
-              },
-            ].map((tile) => (
-              <div
-                key={tile.src}
-                className="relative aspect-[4/3] overflow-hidden rounded-sm p-4"
-                style={{ background: CONCRETE_BG }}
-              >
-                <Image
-                  src={tile.src}
-                  alt={tile.alt}
-                  fill
-                  sizes="(max-width: 640px) 100vw, 33vw"
-                  className="object-contain object-bottom p-3 mix-blend-multiply"
-                />
-              </div>
-            ))}
-          </div>
+        <div className="mt-10 grid grid-cols-1 sm:grid-cols-3">
+          {[
+            {
+              src: "/images/screw-compressors/sl-7-tank-mounted.jpeg",
+              alt: "SL 7 tank-mounted screw compressor with dryer",
+            },
+            {
+              src: "/images/screw-compressors/sl-22-base-mounted.jpeg",
+              alt: "SL 22 base-mounted rotary screw compressor",
+            },
+            {
+              src: "/images/air-dryers/refrigerated-air-dryer.jpeg",
+              alt: "Industrial refrigerated air dryer",
+            },
+          ].map((tile) => (
+            <div
+              key={tile.src}
+              className="relative aspect-[4/3] overflow-hidden p-4"
+              style={{ background: CONCRETE_BG }}
+            >
+              <Image
+                src={tile.src}
+                alt={tile.alt}
+                fill
+                sizes="(max-width: 640px) 100vw, 33vw"
+                className="object-contain object-bottom p-3 mix-blend-multiply"
+              />
+            </div>
+          ))}
+        </div>
 
-          <p className="mt-8 max-w-4xl text-xs leading-relaxed text-[#A7B3C2] sm:text-sm">
+        <div className="container-wide">
+          <p className="mt-10 max-w-4xl text-xs leading-relaxed text-[#A7B3C2] sm:text-sm">
             Every manufacturing operation has its own air demand, duty cycle,
             and working conditions. RDR Air Solutions supports fixed-speed and
-            variable-speed rotary screw compressors, refrigerated air dryers,
-            downstream inline filters, and vertical air receivers — backed by
-            24/7 piston and screw compressor service support in Vanagaram,
-            Chennai.
+            variable-speed rotary screw compressors, reciprocating piston
+            compressors, refrigerated air dryers, downstream inline filters, and
+            vertical air receivers — backed by 24/7 piston and screw compressor
+            service support in Vanagaram, Chennai.
           </p>
         </div>
       </section>
@@ -420,7 +455,7 @@ export function ProductsPageExperience() {
                 className="flex h-full flex-col overflow-hidden rounded-sm border border-[#E4E4E7] bg-white shadow-sm transition-shadow hover:shadow-md"
               >
                 <div
-                  className="relative aspect-[4/3] w-full p-4"
+                  className="relative aspect-square w-full overflow-hidden p-4"
                   style={{ background: CONCRETE_BG }}
                 >
                   <Image
@@ -428,7 +463,11 @@ export function ProductsPageExperience() {
                     alt={item.imageAlt}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-contain object-bottom p-3 mix-blend-multiply"
+                    className={
+                      item.fit === "contain"
+                        ? "object-contain object-center p-3 mix-blend-multiply"
+                        : "object-cover"
+                    }
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-5">
@@ -457,57 +496,88 @@ export function ProductsPageExperience() {
         </div>
       </section>
 
-      {/* 5. Subsystem & Features Interactive Hotspot Showcase */}
-      <section className="border-t border-[#293746] bg-[#0B0F14] pt-14 sm:pt-16">
-        <div className="container-wide pb-10 text-center">
-          <h2 className="font-display text-2xl font-bold text-[#F5F7FA] sm:text-3xl">
-            System Subsystem &amp; Features
+      {/* 5. Full-Width "The RDR Subsystem & Features" Interactive Hotspot Showcase */}
+      <section className="bg-black pt-16 sm:pt-24">
+        <div className="container-wide pb-14 text-center sm:pb-20">
+          <h2 className="font-display text-3xl font-medium tracking-tight text-white sm:text-4xl lg:text-[42px]">
+            The RDR Subsystem &amp; Features
           </h2>
-          <p className="mt-2 text-sm text-[#A7B3C2]">
-            Tap any highlighted marker to inspect key internal components.
-          </p>
         </div>
 
-        <div className="relative mx-auto max-w-[1200px] px-4 pb-16">
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#293746] bg-[#151E28] sm:aspect-[16/9]">
-            <Image
-              src="/images/spare-parts/internal-separator-assembly.jpeg"
-              alt="Internal oil separator tank, spin-on filter, and rotary screw airend assembly"
-              fill
-              sizes="(max-width: 1200px) 100vw, 1200px"
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-black/20" />
+        <div className="container-wide pb-16">
+          <div className="relative mx-auto aspect-[3/4] max-h-[680px] w-full max-w-[540px] rounded-xl border border-[#293746] bg-black sm:aspect-[4/5] lg:aspect-[4/3] lg:max-w-[900px]">
+            <div className="relative h-full w-full overflow-hidden rounded-xl bg-black">
+              <Image
+                src="/images/spare-parts-support/internal-separator-assembly.jpeg"
+                alt="Internal oil separator tank, spin-on filter, and intake housing assembly"
+                fill
+                sizes="(max-width: 1024px) 100vw, 900px"
+                className="object-contain"
+              />
+            </div>
 
             {HOTSPOTS.map((spot) => {
               const active = spot.id === activeHotspot;
+              const tooltipPos =
+                spot.side === "right"
+                  ? "left-full ml-3 top-1/2 -translate-y-1/2"
+                  : "right-full mr-3 top-1/2 -translate-y-1/2";
               return (
-                <button
+                <div
                   key={spot.id}
-                  type="button"
-                  onClick={() => setActiveHotspot(spot.id)}
-                  aria-label={`Inspect ${spot.title}`}
                   style={{ left: spot.x, top: spot.y }}
-                  className={`absolute flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white transition-transform ${
-                    active
-                      ? "scale-125 bg-[#F28C28] shadow-lg shadow-[#F28C28]/50"
-                      : "bg-[#F28C28]/80 hover:scale-110"
-                  }`}
+                  className="absolute z-20 -translate-x-1/2 -translate-y-1/2"
+                  onMouseEnter={() => setActiveHotspot(spot.id)}
                 >
-                  <span className="h-2 w-2 rounded-full bg-white" />
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveHotspot(active ? "" : spot.id)}
+                    aria-label={`Inspect ${spot.title}`}
+                    aria-expanded={active}
+                    className="relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28] sm:h-11 sm:w-11"
+                  >
+                    <span
+                      aria-hidden
+                      className="absolute h-4 w-4 animate-ping rounded-full bg-[#F28C28] opacity-75 sm:h-6 sm:w-6"
+                    />
+                    <span
+                      aria-hidden
+                      className={`relative h-4 w-4 rounded-full border-2 border-white transition-transform sm:h-6 sm:w-6 ${
+                        active ? "scale-110 bg-[#F28C28]" : "bg-[#F28C28]/90 hover:scale-110"
+                      }`}
+                    />
+                  </button>
+
+                  {/* Anchored Floating Tooltip (Desktop/Tablet) */}
+                  <div
+                    role="region"
+                    aria-label={spot.title}
+                    className={`hidden w-60 rounded-md border border-[#F28C28]/70 bg-[#0B0F14]/95 p-4 text-left shadow-2xl backdrop-blur-sm transition-all duration-200 sm:absolute sm:block ${tooltipPos} ${
+                      active
+                        ? "pointer-events-auto scale-100 opacity-100"
+                        : "pointer-events-none scale-95 opacity-0"
+                    }`}
+                  >
+                    <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#F28C28]">
+                      {spot.title}
+                    </p>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#E5E7EB]">
+                      {spot.text}
+                    </p>
+                  </div>
+                </div>
               );
             })}
+          </div>
 
-            {/* Active Hotspot Callout Card */}
-            <div className="absolute bottom-4 left-4 right-4 max-w-xs rounded-lg border border-[#F28C28]/60 bg-[#0B0F14]/92 p-4 text-left backdrop-blur-sm sm:bottom-6 sm:left-6">
-              <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#F28C28]">
-                {currentHotspot.title}
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-[#E5E7EB]">
-                {currentHotspot.text}
-              </p>
-            </div>
+          {/* Mobile Active Callout Card */}
+          <div className="mx-auto mt-4 max-w-[540px] rounded-lg border border-[#F28C28]/60 bg-[#151E28] p-4 sm:hidden">
+            <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#F28C28]">
+              {currentHotspot.title}
+            </p>
+            <p className="mt-1 text-xs leading-relaxed text-[#E5E7EB]">
+              {currentHotspot.text}
+            </p>
           </div>
         </div>
       </section>

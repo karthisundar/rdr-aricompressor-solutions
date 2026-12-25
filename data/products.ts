@@ -27,38 +27,60 @@ export interface ProductCategory {
   slug: string;
   name: string;
   shortDescription: string;
-  image: string;
+  image?: string;
   imageAlt: string;
   imageFit?: "contain" | "cover";
+  href?: string;
 }
 
 export const productCategories: ProductCategory[] = [
   {
-    slug: "screw-air-compressors",
-    name: "Screw Air Compressors",
+    slug: "fixed-speed-screw-air-compressors",
+    name: "Fixed Speed Screw Air Compressors",
     shortDescription:
-      "Compact tank-mounted and base-mounted rotary screw compressors built for continuous industrial air supply.",
+      "Steady, continuous-duty tank-mounted and base-mounted rotary screw compressors built for everyday industrial work.",
+    image: "/images/screw-compressors/sl-7-tank-mounted.jpeg",
+    imageAlt: "Fixed speed tank-mounted screw air compressor with integrated dryer",
+    imageFit: "contain",
+    href: "/products/fixed-speed-compressors/",
+  },
+  {
+    slug: "variable-speed-screw-compressors",
+    name: "Variable Speed Screw Compressors",
+    shortDescription:
+      "Adaptive rotary screw compressors suited for plants with fluctuating air demand across shifts.",
     image: "/images/screw-compressors/sl-22-base-mounted.jpeg",
     imageAlt: "Base-mounted rotary screw air compressor",
     imageFit: "contain",
+    href: "/products/variable-speed-compressors/",
   },
   {
     slug: "piston-air-compressors",
     name: "Piston Air Compressors",
     shortDescription:
-      "Dependable reciprocating piston compressors suited for workshops, garages, and intermittent high-pressure duties.",
-    image: "/images/services/airend-assembly-inspection.jpeg",
-    imageAlt: "Industrial compressor assembly inspection",
+      "Dependable reciprocating piston air compressors suited for workshops, garages, and intermittent high-pressure duties.",
+    image: "/images/piston-compressors/piston-air-compressor.jpeg",
+    imageAlt: "Horizontal tank-mounted reciprocating piston air compressor",
     imageFit: "cover",
+    href: "/products/piston-air-compressors/",
   },
   {
-    slug: "industrial-air-compressors",
-    name: "Industrial Air Compressors",
+    slug: "high-pressure-air-compressors",
+    name: "High Pressure Air Compressors",
     shortDescription:
-      "Complete plant compressed air installations combining screw compressors, air dryers, and vertical receiver tanks.",
+      "Compressed air solutions tailored for elevated working pressure requirements. Contact us for configuration guidance.",
+    imageAlt: "High pressure air compressor — contact for details",
+    href: "/contact/",
+  },
+  {
+    slug: "air-pipeline-systems",
+    name: "Air Pipeline Systems",
+    shortDescription:
+      "Complete plant compressed air installation and header piping integrating compressors, receiver tanks, and dryers.",
     image: "/images/hero/complete-system-installation.jpeg",
-    imageAlt: "Complete industrial air compressor installation with receiver tank and air dryer",
+    imageAlt: "Complete industrial air pipeline and compressor room installation",
     imageFit: "cover",
+    href: "/products/complete-industrial-air-system/",
   },
   {
     slug: "air-dryers",
@@ -68,6 +90,7 @@ export const productCategories: ProductCategory[] = [
     image: "/images/air-dryers/refrigerated-air-dryer.jpeg",
     imageAlt: "Industrial refrigerated compressed air dryer",
     imageFit: "contain",
+    href: "/products/refrigerated-compressed-air-dryer/",
   },
   {
     slug: "air-filters",
@@ -77,6 +100,7 @@ export const productCategories: ProductCategory[] = [
     image: "/images/air-filters/inline-air-filter.jpeg",
     imageAlt: "Inline compressed air filter with differential pressure gauge",
     imageFit: "contain",
+    href: "/products/inline-compressed-air-filter/",
   },
   {
     slug: "air-receiver-tanks",
@@ -86,24 +110,33 @@ export const productCategories: ProductCategory[] = [
     image: "/images/receiver-tanks/vertical-air-receiver-tank.jpeg",
     imageAlt: "Vertical industrial air receiver tank",
     imageFit: "contain",
+    href: "/products/vertical-air-receiver-tank/",
   },
   {
-    slug: "compressor-accessories",
-    name: "Compressor Accessories",
+    slug: "compressor-accessories-and-spares",
+    name: "Compressor Accessories & Spares",
     shortDescription:
-      "Air piping, valves, drains, pressure gauges, and installation accessories for safe compressed air networks.",
-    image: "/images/services/compressor-drive-motor.jpeg",
-    imageAlt: "Compressor electric drive motor inside enclosure",
-    imageFit: "cover",
-  },
-  {
-    slug: "spare-parts",
-    name: "Spare Parts",
-    shortDescription:
-      "Filter elements, oil separators, service kits, and maintenance consumables to keep your compressors running smoothly.",
-    image: "/images/spare-parts/internal-separator-assembly.jpeg",
+      "Filter elements, oil separators, service kits, drains, valves, and maintenance consumables for reliable operation.",
+    image: "/images/spare-parts-support/internal-separator-assembly.jpeg",
     imageAlt: "Internal oil separator tank and filter assembly inside a screw compressor",
     imageFit: "cover",
+    href: "/spare-parts/",
+  },
+  {
+    slug: "pneumatic-accessories",
+    name: "Pneumatic Accessories",
+    shortDescription:
+      "Pneumatic line accessories and fittings supporting industrial air distribution. Enquire on WhatsApp for availability.",
+    imageAlt: "Pneumatic accessories — enquire for details",
+    href: "/contact/",
+  },
+  {
+    slug: "hydraulic-hoses-with-fittings",
+    name: "Hydraulic Hoses with Fittings",
+    shortDescription:
+      "Industrial hoses and fittings support for demanding workshop and plant applications. Contact our team for details.",
+    imageAlt: "Hydraulic hoses with fittings — enquire for details",
+    href: "/contact/",
   },
 ];
 
@@ -127,7 +160,11 @@ export const products: Product[] = [
         alt: "SL 7 tank-mounted screw compressor with integrated dryer",
       },
       {
-        src: "/images/spare-parts/internal-separator-assembly.jpeg",
+        src: "/images/screw-compressors/sl-7-multi-angle.jpeg",
+        alt: "SL 7 tank-mounted screw compressor multi-angle studio view",
+      },
+      {
+        src: "/images/spare-parts-support/internal-separator-assembly.jpeg",
         alt: "Internal separator and filtration assembly view",
       },
     ],
@@ -173,12 +210,12 @@ export const products: Product[] = [
         alt: "SL 22 base-mounted screw compressor front angle",
       },
       {
-        src: "/images/services/compressor-drive-motor.jpeg",
+        src: "/images/spare-parts-support/compressor-drive-motor.jpeg",
         alt: "Electric drive motor inside compressor enclosure",
       },
       {
-        src: "/images/services/airend-assembly-inspection.jpeg",
-        alt: "Rotary screw airend and solenoid valve assembly",
+        src: "/images/spare-parts-support/internal-separator-assembly.jpeg",
+        alt: "Internal oil separator tank and piping assembly",
       },
     ],
     features: [
@@ -449,8 +486,8 @@ export const products: Product[] = [
       "Rugged reciprocating piston compressors and 24/7 servicing support for workshops, garages, and industrial applications.",
     description:
       "RDR Air Solutions supplies and services dependable piston (reciprocating) air compressors tailored for workshops, garages, fabrication shops, and intermittent high-pressure industrial tasks. We also provide 24/7 repair, valve servicing, overhaul, and genuine spare parts support across Chennai.",
-    image: "/images/services/airend-assembly-inspection.jpeg",
-    imageAlt: "Compressor mechanical assembly during inspection and servicing",
+    image: "/images/piston-compressors/piston-air-compressor.jpeg",
+    imageAlt: "Horizontal tank-mounted reciprocating piston air compressor",
     imageFit: "cover",
     features: [
       "Application-matched sizing guidance for single and multi-stage needs",

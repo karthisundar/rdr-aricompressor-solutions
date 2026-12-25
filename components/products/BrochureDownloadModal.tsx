@@ -9,6 +9,7 @@ interface BrochureDownloadModalProps {
   brochureTitle: string;
   downloadUrl?: string;
   buttonLabel?: string;
+  variant?: "orange" | "white";
 }
 
 type Fields = {
@@ -56,6 +57,7 @@ export function BrochureDownloadModal({
   brochureTitle,
   downloadUrl,
   buttonLabel = "Download Brochure",
+  variant = "orange",
 }: BrochureDownloadModalProps) {
   const [open, setOpen] = useState(false);
   const [fields, setFields] = useState<Fields>(initialFields);
@@ -138,10 +140,22 @@ export function BrochureDownloadModal({
         ref={triggerRef}
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex items-center justify-center gap-2 rounded-sm bg-[#F28C28] px-6 py-2.5 text-xs font-bold text-white shadow-md transition-colors hover:bg-[#D97616] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28]"
+        className={
+          variant === "white"
+            ? "group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-none bg-white px-7 py-3.5 text-sm font-semibold text-black shadow-md transition-colors duration-500 ease-in-out hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28]"
+            : "group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-sm bg-[#F28C28] px-6 py-2.5 text-xs font-bold text-white shadow-md transition-colors duration-500 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28]"
+        }
       >
-        <Download className="h-3.5 w-3.5" aria-hidden />
-        {buttonLabel}
+        <span
+          aria-hidden
+          className={
+            variant === "white"
+              ? "absolute inset-0 origin-left scale-x-0 bg-[#F28C28] transition-transform duration-500 ease-in-out group-hover:scale-x-100"
+              : "absolute inset-0 origin-left scale-x-0 bg-[#D97616] transition-transform duration-500 ease-in-out group-hover:scale-x-100"
+          }
+        />
+        <Download className="relative z-10 h-4 w-4" aria-hidden />
+        <span className="relative z-10">{buttonLabel}</span>
       </button>
 
       {open &&

@@ -14,8 +14,8 @@ export const sparePartCategories: SparePartCategory[] = [
     name: "Screw Compressor Parts",
     description:
       "Essential internal components and wear parts for rotary screw air compressors, supported with local inspection and replacement service.",
-    image: "/images/services/airend-assembly-inspection.jpeg",
-    imageAlt: "Rotary screw airend and solenoid valve assembly",
+    image: "/images/spare-parts-support/internal-separator-assembly.jpeg",
+    imageAlt: "Internal oil separator tank and filter assembly inside a screw compressor",
     imageFit: "cover",
     items: [
       "Solenoid & unloader valves",

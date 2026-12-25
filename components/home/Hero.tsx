@@ -78,9 +78,9 @@ const SLIDES: HeroSlide[] = [
     subtitle: "Dependable Compressor Service, Maintenance & Spare Parts.",
     description:
       "Rapid breakdown assistance, preventive maintenance, compressor repair, technical diagnostics, and spare parts support from our local Chennai service team.",
-    image: "/images/services/airend-assembly-inspection.jpeg",
+    image: "/images/spare-parts-support/compressor-drive-motor.jpeg",
     imageAlt:
-      "Rotary screw compressor airend and solenoid valve assembly during maintenance inspection",
+      "Industrial air compressor electric drive motor and internal servicing assembly",
     imageFit: "cover",
     primaryCta: { label: "Explore Services", href: "/services/" },
     secondaryCta: {

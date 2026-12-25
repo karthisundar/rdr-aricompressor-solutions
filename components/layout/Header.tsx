@@ -51,16 +51,10 @@ const navItems = [
   { label: "Contact", href: "/contact/" },
 ];
 
-// Temporary visibility filter — set back to `navItems` to restore all menu items
-const VISIBLE_NAV_LABELS: Record<string, string> = {
-  Home: "Home",
-  "About Us": "About",
-  Contact: "Contact Us",
-};
-
-const visibleNavItems = navItems
-  .filter((item) => item.label in VISIBLE_NAV_LABELS)
-  .map((item) => ({ ...item, displayLabel: VISIBLE_NAV_LABELS[item.label] }));
+const visibleNavItems = navItems.map((item) => ({
+  ...item,
+  displayLabel: item.label,
+}));
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);

@@ -73,8 +73,8 @@ export function ServiceSupportSection() {
         <div className="grid grid-cols-2 gap-4 lg:col-span-6">
           <div className="relative aspect-[3/4] overflow-hidden rounded-xl border border-[#293746] shadow-lg">
             <Image
-              src="/images/services/airend-assembly-inspection.jpeg"
-              alt="Screw compressor airend and solenoid valve inspection during servicing"
+              src="/images/spare-parts-support/internal-separator-assembly.jpeg"
+              alt="Internal oil separator tank and filter assembly inside an industrial screw compressor"
               fill
               sizes="(max-width: 1024px) 50vw, 25vw"
               className="object-cover"

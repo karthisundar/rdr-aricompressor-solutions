@@ -32,12 +32,10 @@ export const businessConfig = {
   ],
   servingAreas: [
     "Chennai",
-    "Vanagaram",
-    "Ambattur",
-    "Guindy",
-    "Sriperumbudur",
-    "Oragadam",
-    "Thirumazhisai",
+    "Thiruvallur",
     "Kanchipuram",
+    "Chengalpattu",
+    "Vellore",
+    "Ranipet",
   ],
 } as const;

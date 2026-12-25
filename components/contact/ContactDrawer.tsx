@@ -48,10 +48,14 @@ export function ContactDrawer() {
         aria-label="Open Contact Us enquiry drawer"
         aria-expanded={open}
         aria-controls="contact-enquiry-drawer"
-        className="group fixed right-0 top-[62%] z-[90] flex -translate-y-1/2 flex-col items-center gap-1.5 rounded-l-lg border border-r-0 border-[#F28C28] bg-[#151E28]/95 px-1.5 py-2.5 text-[#F5F7FA] shadow-2xl shadow-black/60 backdrop-blur-sm transition-all duration-200 hover:bg-[#F28C28] hover:text-[#0B0F14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28] sm:top-1/2 sm:gap-2 sm:px-2.5 sm:py-4"
+        className="group fixed right-0 top-[62%] z-[90] flex -translate-y-1/2 flex-col items-center gap-1.5 overflow-hidden rounded-none border border-r-0 border-black bg-white px-2 py-3 text-black shadow-2xl shadow-black/50 transition-colors duration-500 ease-in-out hover:border-[#F28C28] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28] sm:top-1/2 sm:gap-2 sm:px-3 sm:py-4"
       >
-        <MessageSquareText className="h-3.5 w-3.5 shrink-0 text-[#F28C28] transition-colors group-hover:text-[#0B0F14] sm:h-4 sm:w-4" aria-hidden />
-        <span className="vertical-text rotate-180 select-none text-[9.5px] font-extrabold uppercase tracking-[0.18em] sm:text-[11px] sm:tracking-[0.2em]">
+        <span
+          aria-hidden
+          className="absolute inset-0 origin-bottom scale-y-0 bg-[#F28C28] transition-transform duration-500 ease-in-out group-hover:scale-y-100"
+        />
+        <MessageSquareText className="relative z-10 h-3.5 w-3.5 shrink-0 text-black transition-colors duration-500 ease-in-out group-hover:text-white sm:h-4 sm:w-4" aria-hidden />
+        <span className="vertical-text relative z-10 rotate-180 select-none text-[9.5px] font-bold uppercase tracking-[0.18em] sm:text-[11px] sm:tracking-[0.2em]">
           Contact Us
         </span>
       </button>

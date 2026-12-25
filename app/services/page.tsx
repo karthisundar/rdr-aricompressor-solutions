@@ -152,8 +152,8 @@ export default function ServicesPage() {
             <div className="grid grid-cols-2 gap-4">
               <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-[#293746]">
                 <Image
-                  src="/images/services/airend-assembly-inspection.jpeg"
-                  alt="Rotary screw airend inspection"
+                  src="/images/spare-parts-support/internal-separator-assembly.jpeg"
+                  alt="Internal oil separator tank and filter inspection"
                   fill
                   sizes="(max-width: 1024px) 50vw, 20vw"
                   className="object-cover"

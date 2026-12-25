@@ -91,9 +91,9 @@ const fieldGallery = [
     caption: "On-Site Compressor Installation",
   },
   {
-    src: "/images/services/airend-assembly-inspection.jpeg",
-    alt: "Rotary screw airend and solenoid valve assembly during technical inspection",
-    caption: "Air-End & Valve Inspection",
+    src: "/images/spare-parts-support/compressor-drive-motor.jpeg",
+    alt: "Electric drive motor and intake filter frame inside an industrial compressor",
+    caption: "Drive Motor & Component Inspection",
   },
   {
     src: "/images/spare-parts/internal-separator-assembly.jpeg",
